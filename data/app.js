@@ -7,23 +7,12 @@ function hoy() {
   return d.toISOString().slice(0, 10);
 }
 
-function faseActivaPorFecha() {
-  const hoyStr = hoy();
-  const enRango = PROGRAMA.fases.find((f) => hoyStr >= f.desde && hoyStr < f.hasta);
-  if (enRango) return enRango.id;
-  return hoyStr < PROGRAMA.fases[0].desde ? PROGRAMA.fases[0].id : PROGRAMA.fases[PROGRAMA.fases.length - 1].id;
-}
-
 function leerEstado() {
   let guardado = {};
   try {
     guardado = JSON.parse(localStorage.getItem('pupuleg:estado') || '{}');
   } catch (e) { /* almacenamiento no disponible: seguimos con valores por defecto */ }
-  const faseIds = PROGRAMA.fases.map((f) => f.id);
-  return {
-    faseId: faseIds.includes(guardado.faseId) ? guardado.faseId : faseActivaPorFecha(),
-    bloqueId: BLOQUE_IDS.includes(guardado.bloqueId) ? guardado.bloqueId : 'A',
-  };
+  return { bloqueId: BLOQUE_IDS.includes(guardado.bloqueId) ? guardado.bloqueId : 'A' };
 }
 
 function guardarEstado(estado) {
@@ -33,10 +22,6 @@ function guardarEstado(estado) {
 }
 
 const estado = leerEstado();
-
-function fase(id) {
-  return PROGRAMA.fases.find((f) => f.id === id);
-}
 
 function ejercicio(id) {
   return PROGRAMA.ejercicios[id];
@@ -71,33 +56,10 @@ function ondaTablaHtml(slot) {
   return `<table class="onda-table"><tbody>${filas}</tbody></table>`;
 }
 
-function variantePrincipalActiva(slot, faseId) {
-  if (slot.varianteDefaultPorFase && slot.varianteDefaultPorFase[faseId]) {
-    return slot.varianteDefaultPorFase[faseId];
-  }
-  return slot.variantes[0];
-}
-
-function varianteActiva(slot, faseId, bloqueId) {
-  if (slot.principal) return variantePrincipalActiva(slot, faseId);
+function varianteActiva(slot, bloqueId) {
+  if (slot.principal) return slot.variantes[0];
   const idx = BLOQUE_IDS.indexOf(bloqueId);
   return slot.variantes[idx] || slot.variantes[0];
-}
-
-// Devuelve { base, activa, ajustada } — activa es la que se muestra en grande,
-// base es la prescripción "normal" (fase Rematar / sin ajuste) para el tachado.
-function prescripcionActiva(slot, faseId) {
-  const base = slot.prescripcion;
-  const overrides = slot.prescripcionPorFase && slot.prescripcionPorFase[faseId];
-  if (overrides) {
-    return { base, activa: { ...base, ...overrides }, ajustada: true };
-  }
-  const f = fase(faseId);
-  if (slot.principal && f.mod.rpeDeltaPrincipales !== 0 && typeof base.rpe === 'number') {
-    const activa = { ...base, rpe: base.rpe + f.mod.rpeDeltaPrincipales };
-    return { base, activa, ajustada: true };
-  }
-  return { base, activa: base, ajustada: false };
 }
 
 function frameHtml(ej, altBase) {
@@ -118,7 +80,7 @@ function frameHtml(ej, altBase) {
     </div>`;
 }
 
-function disclosureHtml(slot, faseId, activaId) {
+function disclosureHtml(slot, activaId) {
   if (slot.variantes.length < 2) return '';
   const otras = slot.variantes.filter((v) => v !== activaId);
   if (!otras.length) return '';
@@ -135,23 +97,13 @@ function disclosureHtml(slot, faseId, activaId) {
     </details>`;
 }
 
-function cardHtml(slotId, faseId, bloqueId) {
+function cardHtml(slotId, bloqueId) {
   const slot = PROGRAMA.slots.find((s) => s.id === slotId);
-  const varianteId = varianteActiva(slot, faseId, bloqueId);
+  const varianteId = varianteActiva(slot, bloqueId);
   const ej = ejercicio(varianteId);
-  const { base, activa, ajustada } = prescripcionActiva(slot, faseId);
-  const f = fase(faseId);
-
+  const activa = slot.prescripcion;
   const cargaTxt = activa.carga ? `<span class="presc-carga">${esc(activa.carga)}</span>` : '';
-  let prescHtml = `<p class="presc">${esc(fmtPrescripcion(activa))}${cargaTxt}</p>`;
-  if (ajustada) {
-    prescHtml = `
-      <p class="presc is-ajustada">
-        ${esc(fmtPrescripcion(activa))}
-        <span class="presc-base">antes ${esc(fmtPrescripcion(base))}</span>
-        <span class="fase-badge">FASE ${esc(f.nombre.toUpperCase())}</span>
-      </p>`;
-  }
+  const prescHtml = `<p class="presc">${esc(fmtPrescripcion(activa))}${cargaTxt}</p>`;
 
   return `
     <article class="card${slot.principal ? ' is-main' : ''}">
@@ -167,13 +119,13 @@ function cardHtml(slotId, faseId, bloqueId) {
         ${slot.referencia ? `<p class="ref">${esc(slot.referencia)}</p>` : ''}
         ${slot.nota ? `<p class="ref">${esc(slot.nota)}</p>` : ''}
         <p class="cue">${esc(ej.ejecucion)}</p>
-        ${disclosureHtml(slot, faseId, varianteId)}
+        ${disclosureHtml(slot, varianteId)}
       </div>
     </article>`;
 }
 
-function diaHtml(dia, faseId, bloqueId) {
-  const cards = dia.slots.map((sid) => cardHtml(sid, faseId, bloqueId)).join('');
+function diaHtml(dia, bloqueId) {
+  const cards = dia.slots.map((sid) => cardHtml(sid, bloqueId)).join('');
   const alt = dia.alternativaCeroCarga
     ? `<p class="dia-alt">Alternativa cero-carga: ${esc(dia.alternativaCeroCarga)}</p>` : '';
   return `
@@ -209,19 +161,15 @@ function calendarioHtml() {
     </section>`;
 }
 
-function heroHtml(faseId) {
-  const f = fase(faseId);
-  const tabs = PROGRAMA.fases.map((x) => `
-    <button class="fase-tab${x.id === faseId ? ' is-active' : ''}" data-fase="${esc(x.id)}" type="button">
-      ${esc(x.nombre)}
-    </button>`).join('');
+function heroHtml() {
+  const b = PROGRAMA.bloque;
+  const bl = PROGRAMA.bloques.find((x) => x.id === estado.bloqueId) || PROGRAMA.bloques[0];
   return `
     <section class="hero">
       <div class="kick">4 DÍAS · ONDA DE FUERZA · ≤ 60 MIN</div>
       <h1>Push · Pull<span>Legs</span></h1>
-      <p class="lead">Bloque de fuerza (dic 2026): sentadilla, peso muerto, banca y militar en onda de 5 semanas con cargas concretas, accesorios en superseries para que cada sesión quepa en una hora, y un catálogo de variantes que rota por bloques. Cada ejercicio muestra el gesto, la prescripción y la carga.</p>
-      <div class="fase-tabs">${tabs}</div>
-      <p class="fase-resumen"><b>${esc(f.nombre)}</b> · ${esc(f.objetivo)} — ${esc(f.resumen)}</p>
+      <p class="lead">${esc(b.resumen)} Cada ejercicio muestra el gesto, la prescripción y la carga.</p>
+      <p class="fase-resumen"><b>Objetivo:</b> ${esc(b.objetivo)}</p>
       <div class="params">
         <div><div class="k">Frecuencia</div><div class="v">Lun · Mar · Jue · <em>Sáb</em></div></div>
         <div><div class="k">Duración</div><div class="v"><em>≤ 60 min</em> con descansos</div></div>
@@ -229,21 +177,21 @@ function heroHtml(faseId) {
         <div><div class="k">Descarga</div><div class="v">${esc(PROGRAMA.reglas.descarga.frecuencia.split('.')[0])}</div></div>
       </div>
       <div class="bloque-select">
-        <span class="k">Bloque de accesorios</span>
+        <span class="k">Bloque · 5 semanas cada uno</span>
         <div class="bloque-tabs">
-          ${PROGRAMA.bloques.map((b) => `
-            <button class="bloque-tab${b.id === estado.bloqueId ? ' is-active' : ''}" data-bloque="${esc(b.id)}" type="button">
-              ${esc(b.id)} <small>sem ${esc(b.semanas)}</small>
+          ${PROGRAMA.bloques.map((x) => `
+            <button class="bloque-tab${x.id === estado.bloqueId ? ' is-active' : ''}" data-bloque="${esc(x.id)}" type="button">
+              ${esc(x.id)} <small>${esc(x.semanas)}</small>
             </button>`).join('')}
         </div>
       </div>
+      <p class="fase-resumen">${esc(bl.nota)}</p>
     </section>`;
 }
 
-function fase2Html(faseId) {
-  const f2 = PROGRAMA.fase2FullBody;
-  const abierta = faseId === 'sostener';
-  const diasHtml = f2.dias.map((d) => `
+function minimoHtml() {
+  const m = PROGRAMA.modoMinimo;
+  const diasHtml = m.dias.map((d) => `
     <div class="f2-dia">
       <h4>Día ${esc(d.id)}</h4>
       <table class="f2-table">
@@ -253,13 +201,13 @@ function fase2Html(faseId) {
       </table>
     </div>`).join('');
   return `
-    <section class="road${abierta ? ' is-active-phase' : ''}" id="fase2">
-      <details class="fase2-details" ${abierta ? 'open' : ''}>
+    <section class="road" id="minimo">
+      <details class="fase2-details">
         <summary class="day-h fase2-summary">
-          <span class="day-code" style="font-size:clamp(30px,6vw,52px)">Fase 2 · Sostener</span>
-          <span class="day-sub">Plantilla full-body — solo activa del 20 oct al 1 dic</span>
+          <span class="day-code" style="font-size:clamp(30px,6vw,52px)">${esc(m.titulo)}</span>
+          <span class="day-sub">Dos full-body de 45 min · pulsa para abrir</span>
         </summary>
-        <p class="road-intro">${esc(f2.nota)}</p>
+        <p class="road-intro">${esc(m.nota)}</p>
         <div class="f2-grid">${diasHtml}</div>
       </details>
     </section>`;
@@ -400,23 +348,16 @@ function escaleraHtml(id, esc_) {
 function render() {
   const app = document.getElementById('app');
   if (!app) return;
-  const faseId = estado.faseId;
   const bloqueId = estado.bloqueId;
-  const enSostener = faseId === 'sostener';
-
-  const diasHtml = enSostener
-    ? `<div class="ppl-inactive">
-         <p>La fase activa es <b>Sostener</b>: no se entrena el PPL de 4 días. La plantilla de esta fase está más abajo, en <a href="#fase2">Fase 2 · Sostener</a>.</p>
-       </div>`
-    : PROGRAMA.dias.map((d) => diaHtml(d, faseId, bloqueId)).join('');
+  const diasHtml = PROGRAMA.dias.map((d) => diaHtml(d, bloqueId)).join('');
 
   app.innerHTML = `
-    ${heroHtml(faseId)}
+    ${heroHtml()}
     ${calendarioHtml()}
     ${ondaHtml()}
     ${diasHtml}
     ${cintaHtml()}
-    ${fase2Html(faseId)}
+    ${minimoHtml()}
     ${reglasHtml()}
     ${autorregulacionHtml()}
     ${escaleraHtml('dominadas', PROGRAMA.escaleras.dominadas)}
@@ -427,14 +368,6 @@ function render() {
       Programa base: <a href="docs/plan-v2.md">docs/plan-v2.md</a> · bloque de fuerza dic 2026: <a href="docs/fuerza-dic26.md">docs/fuerza-dic26.md</a>.
     </div>`;
 
-  app.querySelectorAll('.fase-tab').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      estado.faseId = btn.dataset.fase;
-      guardarEstado(estado);
-      render();
-      document.getElementById(btn.dataset.fase === 'sostener' ? 'fase2' : 'push')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  });
   app.querySelectorAll('.bloque-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
       estado.bloqueId = btn.dataset.bloque;
