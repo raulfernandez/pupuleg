@@ -1,0 +1,335 @@
+{
+ "workoutName": "R90 Fuerza · Pull S1",
+ "description": "S1 · Martes 6:30 · ~50 min. Trap bar asas altas + dominadas + SS remo/face pull + SS curl/granjero.",
+ "sportType": {
+  "sportTypeId": 5,
+  "sportTypeKey": "strength_training"
+ },
+ "workoutSegments": [
+  {
+   "segmentOrder": 1,
+   "sportType": {
+    "sportTypeId": 5,
+    "sportTypeKey": "strength_training"
+   },
+   "workoutSteps": [
+    {
+     "type": "ExecutableStepDTO",
+     "stepOrder": 1,
+     "stepType": {
+      "stepTypeId": 1,
+      "stepTypeKey": "warmup"
+     },
+     "endCondition": {
+      "conditionTypeId": 1,
+      "conditionTypeKey": "lap.button"
+     },
+     "endConditionValue": null,
+     "targetType": {
+      "workoutTargetTypeId": 1,
+      "workoutTargetTypeKey": "no.target"
+     },
+     "description": "6-8 min: 3-4 min bici o remo suave + McGill big 3 (curl-up, plancha lateral, bird-dog: 10 s por posición). LAP para seguir.",
+     "category": null,
+     "exerciseName": null
+    },
+    {
+     "type": "ExecutableStepDTO",
+     "stepOrder": 2,
+     "stepType": {
+      "stepTypeId": 1,
+      "stepTypeKey": "warmup"
+     },
+     "endCondition": {
+      "conditionTypeId": 1,
+      "conditionTypeKey": "lap.button"
+     },
+     "endConditionValue": null,
+     "targetType": {
+      "workoutTargetTypeId": 1,
+      "workoutTargetTypeKey": "no.target"
+     },
+     "description": "Peso muerto trap bar ASAS ALTAS ★ — Aproximación: 60×5 · 67,5×3",
+     "category": "DEADLIFT",
+     "exerciseName": "TRAP_BAR_DEADLIFT"
+    },
+    {
+     "type": "RepeatGroupDTO",
+     "stepOrder": 3,
+     "stepType": {
+      "stepTypeId": 6,
+      "stepTypeKey": "repeat"
+     },
+     "numberOfIterations": 3,
+     "smartRepeat": false,
+     "childStepId": 1,
+     "workoutSteps": [
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 4,
+       "stepType": {
+        "stepTypeId": 3,
+        "stepTypeKey": "interval"
+       },
+       "endCondition": {
+        "conditionTypeId": 10,
+        "conditionTypeKey": "reps"
+       },
+       "endConditionValue": 5.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Trap bar asas altas ★ · 90 kg — 3×5 · RPE 6. Espalda neutra; si se redondea, fin de serie.",
+       "category": "DEADLIFT",
+       "exerciseName": "TRAP_BAR_DEADLIFT",
+       "weightValue": 90.0,
+       "weightUnit": {
+        "unitId": 8,
+        "unitKey": "kilogram",
+        "factor": 1000.0
+       }
+      },
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 5,
+       "stepType": {
+        "stepTypeId": 5,
+        "stepTypeKey": "rest"
+       },
+       "endCondition": {
+        "conditionTypeId": 2,
+        "conditionTypeKey": "time"
+       },
+       "endConditionValue": 180.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Descanso (LAP para saltar)",
+       "category": null,
+       "exerciseName": null
+      }
+     ]
+    },
+    {
+     "type": "RepeatGroupDTO",
+     "stepOrder": 6,
+     "stepType": {
+      "stepTypeId": 6,
+      "stepTypeKey": "repeat"
+     },
+     "numberOfIterations": 4,
+     "smartRepeat": false,
+     "childStepId": 1,
+     "workoutSteps": [
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 7,
+       "stepType": {
+        "stepTypeId": 3,
+        "stepTypeKey": "interval"
+       },
+       "endCondition": {
+        "conditionTypeId": 10,
+        "conditionTypeKey": "reps"
+       },
+       "endConditionValue": 5.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Dominadas — 4-6 · RPE 8. Asistidas si hace falta; quita asistencia al hacer 6.",
+       "category": "PULL_UP",
+       "exerciseName": "BANDED_PULL_UPS"
+      },
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 8,
+       "stepType": {
+        "stepTypeId": 5,
+        "stepTypeKey": "rest"
+       },
+       "endCondition": {
+        "conditionTypeId": 2,
+        "conditionTypeKey": "time"
+       },
+       "endConditionValue": 120.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Descanso (LAP para saltar)",
+       "category": null,
+       "exerciseName": null
+      }
+     ]
+    },
+    {
+     "type": "RepeatGroupDTO",
+     "stepOrder": 9,
+     "stepType": {
+      "stepTypeId": 6,
+      "stepTypeKey": "repeat"
+     },
+     "numberOfIterations": 4,
+     "smartRepeat": false,
+     "childStepId": 1,
+     "workoutSteps": [
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 10,
+       "stepType": {
+        "stepTypeId": 3,
+        "stepTypeKey": "interval"
+       },
+       "endCondition": {
+        "conditionTypeId": 10,
+        "conditionTypeKey": "reps"
+       },
+       "endConditionValue": 6.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "SS A1 · Remo en polea sentado · 70 kg — 6 · RIR 1-2",
+       "category": "ROW",
+       "exerciseName": "SEATED_CABLE_ROW",
+       "weightValue": 70.0,
+       "weightUnit": {
+        "unitId": 8,
+        "unitKey": "kilogram",
+        "factor": 1000.0
+       }
+      },
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 11,
+       "stepType": {
+        "stepTypeId": 3,
+        "stepTypeKey": "interval"
+       },
+       "endCondition": {
+        "conditionTypeId": 10,
+        "conditionTypeKey": "reps"
+       },
+       "endConditionValue": 15.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "SS A2 · Face pull — 15 · codos altos (4.ª ronda: solo remo)",
+       "category": "ROW",
+       "exerciseName": "FACE_PULL"
+      },
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 12,
+       "stepType": {
+        "stepTypeId": 5,
+        "stepTypeKey": "rest"
+       },
+       "endCondition": {
+        "conditionTypeId": 2,
+        "conditionTypeKey": "time"
+       },
+       "endConditionValue": 75.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Descanso de la ronda (LAP para saltar)",
+       "category": null,
+       "exerciseName": null
+      }
+     ]
+    },
+    {
+     "type": "RepeatGroupDTO",
+     "stepOrder": 13,
+     "stepType": {
+      "stepTypeId": 6,
+      "stepTypeKey": "repeat"
+     },
+     "numberOfIterations": 3,
+     "smartRepeat": false,
+     "childStepId": 1,
+     "workoutSteps": [
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 14,
+       "stepType": {
+        "stepTypeId": 3,
+        "stepTypeKey": "interval"
+       },
+       "endCondition": {
+        "conditionTypeId": 10,
+        "conditionTypeKey": "reps"
+       },
+       "endConditionValue": 7.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "SS B1 · Curl barra EZ · 20 kg + barra — 6-8 · RIR 1",
+       "category": "CURL",
+       "exerciseName": "BARBELL_BICEPS_CURL",
+       "weightValue": 20.0,
+       "weightUnit": {
+        "unitId": 8,
+        "unitKey": "kilogram",
+        "factor": 1000.0
+       }
+      },
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 15,
+       "stepType": {
+        "stepTypeId": 3,
+        "stepTypeKey": "interval"
+       },
+       "endCondition": {
+        "conditionTypeId": 1,
+        "conditionTypeKey": "lap.button"
+       },
+       "endConditionValue": null,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "SS B2 · Paseo del granjero 30 m · 2×32 kg. LAP al terminar.",
+       "category": "CARRY",
+       "exerciseName": "FARMERS_WALK",
+       "weightValue": 64.0,
+       "weightUnit": {
+        "unitId": 8,
+        "unitKey": "kilogram",
+        "factor": 1000.0
+       }
+      },
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 16,
+       "stepType": {
+        "stepTypeId": 5,
+        "stepTypeKey": "rest"
+       },
+       "endCondition": {
+        "conditionTypeId": 2,
+        "conditionTypeKey": "time"
+       },
+       "endConditionValue": 60.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Descanso de la ronda (LAP para saltar)",
+       "category": null,
+       "exerciseName": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

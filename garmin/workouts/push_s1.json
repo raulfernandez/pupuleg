@@ -1,0 +1,335 @@
+{
+ "workoutName": "R90 Fuerza · Push S1",
+ "description": "S1 · Lunes 6:30 · ~48 min. Banca en onda + militar + SS fondos/laterales + tríceps.",
+ "sportType": {
+  "sportTypeId": 5,
+  "sportTypeKey": "strength_training"
+ },
+ "workoutSegments": [
+  {
+   "segmentOrder": 1,
+   "sportType": {
+    "sportTypeId": 5,
+    "sportTypeKey": "strength_training"
+   },
+   "workoutSteps": [
+    {
+     "type": "ExecutableStepDTO",
+     "stepOrder": 1,
+     "stepType": {
+      "stepTypeId": 1,
+      "stepTypeKey": "warmup"
+     },
+     "endCondition": {
+      "conditionTypeId": 1,
+      "conditionTypeKey": "lap.button"
+     },
+     "endConditionValue": null,
+     "targetType": {
+      "workoutTargetTypeId": 1,
+      "workoutTargetTypeKey": "no.target"
+     },
+     "description": "6-8 min: 3-4 min bici o remo suave + McGill big 3 (curl-up, plancha lateral, bird-dog: 10 s por posición). LAP para seguir.",
+     "category": null,
+     "exerciseName": null
+    },
+    {
+     "type": "ExecutableStepDTO",
+     "stepOrder": 2,
+     "stepType": {
+      "stepTypeId": 1,
+      "stepTypeKey": "warmup"
+     },
+     "endCondition": {
+      "conditionTypeId": 1,
+      "conditionTypeKey": "lap.button"
+     },
+     "endConditionValue": null,
+     "targetType": {
+      "workoutTargetTypeId": 1,
+      "workoutTargetTypeKey": "no.target"
+     },
+     "description": "Press banca ★ — Aproximación: barra×10 · 35×5 · 50×3 · 60×1",
+     "category": "BENCH_PRESS",
+     "exerciseName": "BARBELL_BENCH_PRESS"
+    },
+    {
+     "type": "RepeatGroupDTO",
+     "stepOrder": 3,
+     "stepType": {
+      "stepTypeId": 6,
+      "stepTypeKey": "repeat"
+     },
+     "numberOfIterations": 4,
+     "smartRepeat": false,
+     "childStepId": 1,
+     "workoutSteps": [
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 4,
+       "stepType": {
+        "stepTypeId": 3,
+        "stepTypeKey": "interval"
+       },
+       "endCondition": {
+        "conditionTypeId": 10,
+        "conditionTypeKey": "reps"
+       },
+       "endConditionValue": 5.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Press banca ★ · 70 kg — 4×5 · RPE 7. Anota RIR de la última.",
+       "category": "BENCH_PRESS",
+       "exerciseName": "BARBELL_BENCH_PRESS",
+       "weightValue": 70.0,
+       "weightUnit": {
+        "unitId": 8,
+        "unitKey": "kilogram",
+        "factor": 1000.0
+       }
+      },
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 5,
+       "stepType": {
+        "stepTypeId": 5,
+        "stepTypeKey": "rest"
+       },
+       "endCondition": {
+        "conditionTypeId": 2,
+        "conditionTypeKey": "time"
+       },
+       "endConditionValue": 180.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Descanso (LAP para saltar)",
+       "category": null,
+       "exerciseName": null
+      }
+     ]
+    },
+    {
+     "type": "ExecutableStepDTO",
+     "stepOrder": 6,
+     "stepType": {
+      "stepTypeId": 1,
+      "stepTypeKey": "warmup"
+     },
+     "endCondition": {
+      "conditionTypeId": 1,
+      "conditionTypeKey": "lap.button"
+     },
+     "endConditionValue": null,
+     "targetType": {
+      "workoutTargetTypeId": 1,
+      "workoutTargetTypeKey": "no.target"
+     },
+     "description": "Press militar de pie — Aproximación: barra×8 · 25×3",
+     "category": "SHOULDER_PRESS",
+     "exerciseName": "OVERHEAD_BARBELL_PRESS"
+    },
+    {
+     "type": "RepeatGroupDTO",
+     "stepOrder": 7,
+     "stepType": {
+      "stepTypeId": 6,
+      "stepTypeKey": "repeat"
+     },
+     "numberOfIterations": 3,
+     "smartRepeat": false,
+     "childStepId": 1,
+     "workoutSteps": [
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 8,
+       "stepType": {
+        "stepTypeId": 3,
+        "stepTypeKey": "interval"
+       },
+       "endCondition": {
+        "conditionTypeId": 10,
+        "conditionTypeKey": "reps"
+       },
+       "endConditionValue": 5.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Press militar de pie · 32,5 kg — 3×5 · RPE 7 (secundario)",
+       "category": "SHOULDER_PRESS",
+       "exerciseName": "OVERHEAD_BARBELL_PRESS",
+       "weightValue": 32.5,
+       "weightUnit": {
+        "unitId": 8,
+        "unitKey": "kilogram",
+        "factor": 1000.0
+       }
+      },
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 9,
+       "stepType": {
+        "stepTypeId": 5,
+        "stepTypeKey": "rest"
+       },
+       "endCondition": {
+        "conditionTypeId": 2,
+        "conditionTypeKey": "time"
+       },
+       "endConditionValue": 150.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Descanso (LAP para saltar)",
+       "category": null,
+       "exerciseName": null
+      }
+     ]
+    },
+    {
+     "type": "RepeatGroupDTO",
+     "stepOrder": 10,
+     "stepType": {
+      "stepTypeId": 6,
+      "stepTypeKey": "repeat"
+     },
+     "numberOfIterations": 3,
+     "smartRepeat": false,
+     "childStepId": 1,
+     "workoutSteps": [
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 11,
+       "stepType": {
+        "stepTypeId": 3,
+        "stepTypeKey": "interval"
+       },
+       "endCondition": {
+        "conditionTypeId": 10,
+        "conditionTypeKey": "reps"
+       },
+       "endConditionValue": 7.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "SS A1 · Fondos en paralelas — 6-8 · RIR 1-2. Misma asistencia/lastre que la última vez.",
+       "category": "TRICEPS_EXTENSION",
+       "exerciseName": "BODY_WEIGHT_DIP"
+      },
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 12,
+       "stepType": {
+        "stepTypeId": 3,
+        "stepTypeKey": "interval"
+       },
+       "endCondition": {
+        "conditionTypeId": 10,
+        "conditionTypeKey": "reps"
+       },
+       "endConditionValue": 13.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "SS A2 · Elevaciones laterales · 5 kg — 12-15 · RIR 1. 15 limpias → 6 kg.",
+       "category": "LATERAL_RAISE",
+       "exerciseName": "DUMBBELL_LATERAL_RAISE",
+       "weightValue": 5.0,
+       "weightUnit": {
+        "unitId": 8,
+        "unitKey": "kilogram",
+        "factor": 1000.0
+       }
+      },
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 13,
+       "stepType": {
+        "stepTypeId": 5,
+        "stepTypeKey": "rest"
+       },
+       "endCondition": {
+        "conditionTypeId": 2,
+        "conditionTypeKey": "time"
+       },
+       "endConditionValue": 90.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Descanso de la ronda (LAP para saltar)",
+       "category": null,
+       "exerciseName": null
+      }
+     ]
+    },
+    {
+     "type": "RepeatGroupDTO",
+     "stepOrder": 14,
+     "stepType": {
+      "stepTypeId": 6,
+      "stepTypeKey": "repeat"
+     },
+     "numberOfIterations": 2,
+     "smartRepeat": false,
+     "childStepId": 1,
+     "workoutSteps": [
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 15,
+       "stepType": {
+        "stepTypeId": 3,
+        "stepTypeKey": "interval"
+       },
+       "endCondition": {
+        "conditionTypeId": 10,
+        "conditionTypeKey": "reps"
+       },
+       "endConditionValue": 9.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Extensión tríceps sobre la cabeza · 20 kg — 8-10 · RIR 1",
+       "category": "TRICEPS_EXTENSION",
+       "exerciseName": "OVERHEAD_DUMBBELL_TRICEPS_EXTENSION",
+       "weightValue": 20.0,
+       "weightUnit": {
+        "unitId": 8,
+        "unitKey": "kilogram",
+        "factor": 1000.0
+       }
+      },
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 16,
+       "stepType": {
+        "stepTypeId": 5,
+        "stepTypeKey": "rest"
+       },
+       "endCondition": {
+        "conditionTypeId": 2,
+        "conditionTypeKey": "time"
+       },
+       "endConditionValue": 75.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Descanso (LAP para saltar)",
+       "category": null,
+       "exerciseName": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
