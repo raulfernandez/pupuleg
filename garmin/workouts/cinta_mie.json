@@ -1,0 +1,135 @@
+{
+ "workoutName": "R90 Fuerza · Cinta Z2 + rectas",
+ "description": "Miércoles 6:30 · ~50 min. Z2 128–138 ppm + 5 rectas de 20 s.",
+ "sportType": {
+  "sportTypeId": 1,
+  "sportTypeKey": "running"
+ },
+ "workoutSegments": [
+  {
+   "segmentOrder": 1,
+   "sportType": {
+    "sportTypeId": 1,
+    "sportTypeKey": "running"
+   },
+   "workoutSteps": [
+    {
+     "type": "ExecutableStepDTO",
+     "stepOrder": 1,
+     "stepType": {
+      "stepTypeId": 1,
+      "stepTypeKey": "warmup"
+     },
+     "endCondition": {
+      "conditionTypeId": 2,
+      "conditionTypeKey": "time"
+     },
+     "endConditionValue": 480.0,
+     "targetType": {
+      "workoutTargetTypeId": 1,
+      "workoutTargetTypeKey": "no.target"
+     },
+     "description": "Andando a 6 km/h → trote a 7,5 km/h. Inclinación 1 %, ventilador.",
+     "category": null,
+     "exerciseName": null
+    },
+    {
+     "type": "ExecutableStepDTO",
+     "stepOrder": 2,
+     "stepType": {
+      "stepTypeId": 3,
+      "stepTypeKey": "interval"
+     },
+     "endCondition": {
+      "conditionTypeId": 2,
+      "conditionTypeKey": "time"
+     },
+     "endConditionValue": 1800.0,
+     "targetType": {
+      "workoutTargetTypeId": 4,
+      "workoutTargetTypeKey": "heart.rate.zone"
+     },
+     "description": "Z2 128–138 ppm. Arranca a 8,3–8,8 km/h. Si tocas 138: −0,2 km/h. Cadencia 160-165.",
+     "category": null,
+     "exerciseName": null,
+     "targetValueOne": 128.0,
+     "targetValueTwo": 138.0
+    },
+    {
+     "type": "RepeatGroupDTO",
+     "stepOrder": 3,
+     "stepType": {
+      "stepTypeId": 6,
+      "stepTypeKey": "repeat"
+     },
+     "numberOfIterations": 5,
+     "smartRepeat": false,
+     "childStepId": 1,
+     "workoutSteps": [
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 4,
+       "stepType": {
+        "stepTypeId": 3,
+        "stepTypeKey": "interval"
+       },
+       "endCondition": {
+        "conditionTypeId": 2,
+        "conditionTypeKey": "time"
+       },
+       "endConditionValue": 20.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Recta a 11–12 km/h · cadencia 165+. Suelto, no sprint.",
+       "category": null,
+       "exerciseName": null
+      },
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 5,
+       "stepType": {
+        "stepTypeId": 4,
+        "stepTypeKey": "recovery"
+       },
+       "endCondition": {
+        "conditionTypeId": 2,
+        "conditionTypeKey": "time"
+       },
+       "endConditionValue": 100.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Andando",
+       "category": null,
+       "exerciseName": null
+      }
+     ]
+    },
+    {
+     "type": "ExecutableStepDTO",
+     "stepOrder": 6,
+     "stepType": {
+      "stepTypeId": 2,
+      "stepTypeKey": "cooldown"
+     },
+     "endCondition": {
+      "conditionTypeId": 2,
+      "conditionTypeKey": "time"
+     },
+     "endConditionValue": 120.0,
+     "targetType": {
+      "workoutTargetTypeId": 1,
+      "workoutTargetTypeKey": "no.target"
+     },
+     "description": "Vuelta a la calma andando.",
+     "category": null,
+     "exerciseName": null
+    }
+   ]
+  }
+ ],
+ "estimatedDurationInSecs": 3020
+}

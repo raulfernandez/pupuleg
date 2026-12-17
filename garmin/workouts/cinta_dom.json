@@ -1,0 +1,82 @@
+{
+ "workoutName": "R90 Fuerza · Cinta Z2 70'",
+ "description": "Domingo 8:30 · 70 min. 55 min en Z2 128–138 ppm.",
+ "sportType": {
+  "sportTypeId": 1,
+  "sportTypeKey": "running"
+ },
+ "workoutSegments": [
+  {
+   "segmentOrder": 1,
+   "sportType": {
+    "sportTypeId": 1,
+    "sportTypeKey": "running"
+   },
+   "workoutSteps": [
+    {
+     "type": "ExecutableStepDTO",
+     "stepOrder": 1,
+     "stepType": {
+      "stepTypeId": 1,
+      "stepTypeKey": "warmup"
+     },
+     "endCondition": {
+      "conditionTypeId": 2,
+      "conditionTypeKey": "time"
+     },
+     "endConditionValue": 600.0,
+     "targetType": {
+      "workoutTargetTypeId": 1,
+      "workoutTargetTypeKey": "no.target"
+     },
+     "description": "Calentamiento progresivo hasta 8 km/h. Inclinación 1 %.",
+     "category": null,
+     "exerciseName": null
+    },
+    {
+     "type": "ExecutableStepDTO",
+     "stepOrder": 2,
+     "stepType": {
+      "stepTypeId": 3,
+      "stepTypeKey": "interval"
+     },
+     "endCondition": {
+      "conditionTypeId": 2,
+      "conditionTypeKey": "time"
+     },
+     "endConditionValue": 3300.0,
+     "targetType": {
+      "workoutTargetTypeId": 4,
+      "workoutTargetTypeKey": "heart.rate.zone"
+     },
+     "description": "Z2 128–138 ppm a 8,3–8,8 km/h. Manda el pulso: si tocas 138, −0,2 km/h.",
+     "category": null,
+     "exerciseName": null,
+     "targetValueOne": 128.0,
+     "targetValueTwo": 138.0
+    },
+    {
+     "type": "ExecutableStepDTO",
+     "stepOrder": 3,
+     "stepType": {
+      "stepTypeId": 2,
+      "stepTypeKey": "cooldown"
+     },
+     "endCondition": {
+      "conditionTypeId": 2,
+      "conditionTypeKey": "time"
+     },
+     "endConditionValue": 300.0,
+     "targetType": {
+      "workoutTargetTypeId": 1,
+      "workoutTargetTypeKey": "no.target"
+     },
+     "description": "Andando.",
+     "category": null,
+     "exerciseName": null
+    }
+   ]
+  }
+ ],
+ "estimatedDurationInSecs": 4200
+}

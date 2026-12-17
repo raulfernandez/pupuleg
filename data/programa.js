@@ -357,7 +357,7 @@ export const PROGRAMA = {
         "repsMin": 4,
         "repsMax": 6,
         "rpe": 8,
-        "descanso": "2,5 min",
+        "descanso": "2 min",
         "carga": "Asistida si hace falta: quita asistencia al hacer 6"
       },
       "nota": "Si no llegas a 4 limpias, usa la escalera de dominadas de más abajo.",
@@ -379,7 +379,7 @@ export const PROGRAMA = {
         "repsMin": 6,
         "repsMax": 6,
         "rpe": 8,
-        "descanso": "90 s por ronda",
+        "descanso": "75 s por ronda",
         "carga": "70 kg"
       },
       "porque": "Pendlay fuera por la lumbar: polea y remo apoyado en pecho dan la misma espalda sin cizalla."
@@ -621,7 +621,7 @@ export const PROGRAMA = {
         "repsMin": 3,
         "repsMax": 3,
         "rpe": 7,
-        "descanso": "2,5 min"
+        "descanso": "2 min"
       },
       "onda": [
         {
@@ -661,7 +661,7 @@ export const PROGRAMA = {
         "repsMin": 5,
         "repsMax": 5,
         "rpe": 7,
-        "descanso": "2,5 min",
+        "descanso": "2 min",
         "carga": "60 kg"
       },
       "porque": "Segunda exposición de banca con más tríceps y menos hombro."

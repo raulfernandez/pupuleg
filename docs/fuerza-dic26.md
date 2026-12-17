@@ -56,3 +56,5 @@ Z2 de trabajo **128–138 ppm** (FCmáx 189, FCR 39; Karvonen daría 129–144, 
 ## Garmin Connect
 
 Workouts con prefijo **«R90 Fuerza ·»** (no sustituyen a los antiguos «R90 ·»), uno por sesión y semana de la onda, programados en el calendario desde el lunes 21 dic. Las carreras llevan objetivo de FC personalizado 128–138.
+
+Ficheros: `garmin/gen_garmin.py` genera `garmin/workouts/*.json` y `garmin/calendario.json`; `garmin/subir_garmin.py` los sube y programa (simulación por defecto, `--subir` para hacerlo). Ejecutarlo dos veces con `--subir` duplica las entradas del calendario.

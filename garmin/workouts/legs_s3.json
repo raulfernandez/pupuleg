@@ -1,0 +1,315 @@
+{
+ "workoutName": "R90 Fuerza · Legs S3",
+ "description": "S3 · Jueves 6:30 · ~50 min. Sentadilla en onda + hack + búlgara + SS femoral/gemelo.",
+ "sportType": {
+  "sportTypeId": 5,
+  "sportTypeKey": "strength_training"
+ },
+ "workoutSegments": [
+  {
+   "segmentOrder": 1,
+   "sportType": {
+    "sportTypeId": 5,
+    "sportTypeKey": "strength_training"
+   },
+   "workoutSteps": [
+    {
+     "type": "ExecutableStepDTO",
+     "stepOrder": 1,
+     "stepType": {
+      "stepTypeId": 1,
+      "stepTypeKey": "warmup"
+     },
+     "endCondition": {
+      "conditionTypeId": 1,
+      "conditionTypeKey": "lap.button"
+     },
+     "endConditionValue": null,
+     "targetType": {
+      "workoutTargetTypeId": 1,
+      "workoutTargetTypeKey": "no.target"
+     },
+     "description": "6-8 min: 3-4 min bici o remo suave + McGill big 3 (curl-up, plancha lateral, bird-dog: 10 s por posición). LAP para seguir.",
+     "category": null,
+     "exerciseName": null
+    },
+    {
+     "type": "ExecutableStepDTO",
+     "stepOrder": 2,
+     "stepType": {
+      "stepTypeId": 1,
+      "stepTypeKey": "warmup"
+     },
+     "endCondition": {
+      "conditionTypeId": 1,
+      "conditionTypeKey": "lap.button"
+     },
+     "endConditionValue": null,
+     "targetType": {
+      "workoutTargetTypeId": 1,
+      "workoutTargetTypeKey": "no.target"
+     },
+     "description": "Sentadilla ★ — Aproximación: barra×10 · 50×5 · 72,5×3 · 87,5×1",
+     "category": "SQUAT",
+     "exerciseName": "BARBELL_BACK_SQUAT"
+    },
+    {
+     "type": "RepeatGroupDTO",
+     "stepOrder": 3,
+     "stepType": {
+      "stepTypeId": 6,
+      "stepTypeKey": "repeat"
+     },
+     "numberOfIterations": 5,
+     "smartRepeat": false,
+     "childStepId": 1,
+     "workoutSteps": [
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 4,
+       "stepType": {
+        "stepTypeId": 3,
+        "stepTypeKey": "interval"
+       },
+       "endCondition": {
+        "conditionTypeId": 10,
+        "conditionTypeKey": "reps"
+       },
+       "endConditionValue": 3.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Sentadilla ★ · 102,5 kg — 5×3 · RPE 8. Anota RIR de la última.",
+       "category": "SQUAT",
+       "exerciseName": "BARBELL_BACK_SQUAT",
+       "weightValue": 102.5,
+       "weightUnit": {
+        "unitId": 8,
+        "unitKey": "kilogram",
+        "factor": 1000.0
+       }
+      },
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 5,
+       "stepType": {
+        "stepTypeId": 5,
+        "stepTypeKey": "rest"
+       },
+       "endCondition": {
+        "conditionTypeId": 2,
+        "conditionTypeKey": "time"
+       },
+       "endConditionValue": 180.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Descanso (LAP para saltar)",
+       "category": null,
+       "exerciseName": null
+      }
+     ]
+    },
+    {
+     "type": "RepeatGroupDTO",
+     "stepOrder": 6,
+     "stepType": {
+      "stepTypeId": 6,
+      "stepTypeKey": "repeat"
+     },
+     "numberOfIterations": 3,
+     "smartRepeat": false,
+     "childStepId": 1,
+     "workoutSteps": [
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 7,
+       "stepType": {
+        "stepTypeId": 3,
+        "stepTypeKey": "interval"
+       },
+       "endCondition": {
+        "conditionTypeId": 10,
+        "conditionTypeKey": "reps"
+       },
+       "endConditionValue": 7.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Hack squat · 200 kg — 6-8 · RPE 8",
+       "category": "SQUAT",
+       "exerciseName": "BARBELL_HACK_SQUAT",
+       "weightValue": 200.0,
+       "weightUnit": {
+        "unitId": 8,
+        "unitKey": "kilogram",
+        "factor": 1000.0
+       }
+      },
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 8,
+       "stepType": {
+        "stepTypeId": 5,
+        "stepTypeKey": "rest"
+       },
+       "endCondition": {
+        "conditionTypeId": 2,
+        "conditionTypeKey": "time"
+       },
+       "endConditionValue": 120.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Descanso (LAP para saltar)",
+       "category": null,
+       "exerciseName": null
+      }
+     ]
+    },
+    {
+     "type": "RepeatGroupDTO",
+     "stepOrder": 9,
+     "stepType": {
+      "stepTypeId": 6,
+      "stepTypeKey": "repeat"
+     },
+     "numberOfIterations": 3,
+     "smartRepeat": false,
+     "childStepId": 1,
+     "workoutSteps": [
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 10,
+       "stepType": {
+        "stepTypeId": 3,
+        "stepTypeKey": "interval"
+       },
+       "endCondition": {
+        "conditionTypeId": 10,
+        "conditionTypeKey": "reps"
+       },
+       "endConditionValue": 12.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Sentadilla búlgara · 2×16 kg — 6 por pierna (12 en total) · RIR 2",
+       "category": "LUNGE",
+       "exerciseName": "DUMBBELL_BULGARIAN_SPLIT_SQUAT",
+       "weightValue": 16.0,
+       "weightUnit": {
+        "unitId": 8,
+        "unitKey": "kilogram",
+        "factor": 1000.0
+       }
+      },
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 11,
+       "stepType": {
+        "stepTypeId": 5,
+        "stepTypeKey": "rest"
+       },
+       "endCondition": {
+        "conditionTypeId": 2,
+        "conditionTypeKey": "time"
+       },
+       "endConditionValue": 90.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Descanso (LAP para saltar)",
+       "category": null,
+       "exerciseName": null
+      }
+     ]
+    },
+    {
+     "type": "RepeatGroupDTO",
+     "stepOrder": 12,
+     "stepType": {
+      "stepTypeId": 6,
+      "stepTypeKey": "repeat"
+     },
+     "numberOfIterations": 3,
+     "smartRepeat": false,
+     "childStepId": 1,
+     "workoutSteps": [
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 13,
+       "stepType": {
+        "stepTypeId": 3,
+        "stepTypeKey": "interval"
+       },
+       "endCondition": {
+        "conditionTypeId": 10,
+        "conditionTypeKey": "reps"
+       },
+       "endConditionValue": 8.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "SS A1 · Curl femoral sentado · 60 kg — 8 · RIR 1",
+       "category": "LEG_CURL",
+       "exerciseName": "LEG_CURL",
+       "weightValue": 60.0,
+       "weightUnit": {
+        "unitId": 8,
+        "unitKey": "kilogram",
+        "factor": 1000.0
+       }
+      },
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 14,
+       "stepType": {
+        "stepTypeId": 3,
+        "stepTypeKey": "interval"
+       },
+       "endCondition": {
+        "conditionTypeId": 10,
+        "conditionTypeKey": "reps"
+       },
+       "endConditionValue": 9.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "SS A2 · Gemelo de pie — 8-10 · pausa 1 s abajo",
+       "category": "CALF_RAISE",
+       "exerciseName": "STANDING_CALF_RAISE"
+      },
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 15,
+       "stepType": {
+        "stepTypeId": 5,
+        "stepTypeKey": "rest"
+       },
+       "endCondition": {
+        "conditionTypeId": 2,
+        "conditionTypeKey": "time"
+       },
+       "endConditionValue": 60.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Descanso de la ronda (LAP para saltar)",
+       "category": null,
+       "exerciseName": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

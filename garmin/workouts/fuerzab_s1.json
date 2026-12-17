@@ -1,0 +1,329 @@
+{
+ "workoutName": "R90 Fuerza · Fuerza B S1",
+ "description": "S1 · Sábado 8:30 · ~50 min. Militar en onda + sentadilla con pausa + banca cerrado + SS dominada supina/Pallof.",
+ "sportType": {
+  "sportTypeId": 5,
+  "sportTypeKey": "strength_training"
+ },
+ "workoutSegments": [
+  {
+   "segmentOrder": 1,
+   "sportType": {
+    "sportTypeId": 5,
+    "sportTypeKey": "strength_training"
+   },
+   "workoutSteps": [
+    {
+     "type": "ExecutableStepDTO",
+     "stepOrder": 1,
+     "stepType": {
+      "stepTypeId": 1,
+      "stepTypeKey": "warmup"
+     },
+     "endCondition": {
+      "conditionTypeId": 1,
+      "conditionTypeKey": "lap.button"
+     },
+     "endConditionValue": null,
+     "targetType": {
+      "workoutTargetTypeId": 1,
+      "workoutTargetTypeKey": "no.target"
+     },
+     "description": "6-8 min: 3-4 min bici o remo suave + McGill big 3 (curl-up, plancha lateral, bird-dog: 10 s por posición). LAP para seguir.",
+     "category": null,
+     "exerciseName": null
+    },
+    {
+     "type": "ExecutableStepDTO",
+     "stepOrder": 2,
+     "stepType": {
+      "stepTypeId": 1,
+      "stepTypeKey": "warmup"
+     },
+     "endCondition": {
+      "conditionTypeId": 1,
+      "conditionTypeKey": "lap.button"
+     },
+     "endConditionValue": null,
+     "targetType": {
+      "workoutTargetTypeId": 1,
+      "workoutTargetTypeKey": "no.target"
+     },
+     "description": "Press militar de pie ★ — Aproximación: barra×10 · 17,5×5 · 25×3 · 30×1",
+     "category": "SHOULDER_PRESS",
+     "exerciseName": "OVERHEAD_BARBELL_PRESS"
+    },
+    {
+     "type": "RepeatGroupDTO",
+     "stepOrder": 3,
+     "stepType": {
+      "stepTypeId": 6,
+      "stepTypeKey": "repeat"
+     },
+     "numberOfIterations": 4,
+     "smartRepeat": false,
+     "childStepId": 1,
+     "workoutSteps": [
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 4,
+       "stepType": {
+        "stepTypeId": 3,
+        "stepTypeKey": "interval"
+       },
+       "endCondition": {
+        "conditionTypeId": 10,
+        "conditionTypeKey": "reps"
+       },
+       "endConditionValue": 5.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Press militar de pie ★ · 35 kg — 4×5 · RPE 7. Anota RIR de la última.",
+       "category": "SHOULDER_PRESS",
+       "exerciseName": "OVERHEAD_BARBELL_PRESS",
+       "weightValue": 35.0,
+       "weightUnit": {
+        "unitId": 8,
+        "unitKey": "kilogram",
+        "factor": 1000.0
+       }
+      },
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 5,
+       "stepType": {
+        "stepTypeId": 5,
+        "stepTypeKey": "rest"
+       },
+       "endCondition": {
+        "conditionTypeId": 2,
+        "conditionTypeKey": "time"
+       },
+       "endConditionValue": 180.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Descanso (LAP para saltar)",
+       "category": null,
+       "exerciseName": null
+      }
+     ]
+    },
+    {
+     "type": "ExecutableStepDTO",
+     "stepOrder": 6,
+     "stepType": {
+      "stepTypeId": 1,
+      "stepTypeKey": "warmup"
+     },
+     "endCondition": {
+      "conditionTypeId": 1,
+      "conditionTypeKey": "lap.button"
+     },
+     "endConditionValue": null,
+     "targetType": {
+      "workoutTargetTypeId": 1,
+      "workoutTargetTypeKey": "no.target"
+     },
+     "description": "Sentadilla con pausa — Aproximación: barra×8 · 45×3",
+     "category": "SQUAT",
+     "exerciseName": "BARBELL_BACK_SQUAT"
+    },
+    {
+     "type": "RepeatGroupDTO",
+     "stepOrder": 7,
+     "stepType": {
+      "stepTypeId": 6,
+      "stepTypeKey": "repeat"
+     },
+     "numberOfIterations": 3,
+     "smartRepeat": false,
+     "childStepId": 1,
+     "workoutSteps": [
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 8,
+       "stepType": {
+        "stepTypeId": 3,
+        "stepTypeKey": "interval"
+       },
+       "endCondition": {
+        "conditionTypeId": 10,
+        "conditionTypeKey": "reps"
+       },
+       "endConditionValue": 3.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Sentadilla con PAUSA 2 s abajo · 75 kg — 3 · RPE 7. Sin rebote.",
+       "category": "SQUAT",
+       "exerciseName": "BARBELL_BACK_SQUAT",
+       "weightValue": 75.0,
+       "weightUnit": {
+        "unitId": 8,
+        "unitKey": "kilogram",
+        "factor": 1000.0
+       }
+      },
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 9,
+       "stepType": {
+        "stepTypeId": 5,
+        "stepTypeKey": "rest"
+       },
+       "endCondition": {
+        "conditionTypeId": 2,
+        "conditionTypeKey": "time"
+       },
+       "endConditionValue": 120.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Descanso (LAP para saltar)",
+       "category": null,
+       "exerciseName": null
+      }
+     ]
+    },
+    {
+     "type": "RepeatGroupDTO",
+     "stepOrder": 10,
+     "stepType": {
+      "stepTypeId": 6,
+      "stepTypeKey": "repeat"
+     },
+     "numberOfIterations": 3,
+     "smartRepeat": false,
+     "childStepId": 1,
+     "workoutSteps": [
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 11,
+       "stepType": {
+        "stepTypeId": 3,
+        "stepTypeKey": "interval"
+       },
+       "endCondition": {
+        "conditionTypeId": 10,
+        "conditionTypeKey": "reps"
+       },
+       "endConditionValue": 5.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Press banca agarre cerrado · 60 kg — 5 · RPE 7",
+       "category": "BENCH_PRESS",
+       "exerciseName": "CLOSE_GRIP_BARBELL_BENCH_PRESS",
+       "weightValue": 60.0,
+       "weightUnit": {
+        "unitId": 8,
+        "unitKey": "kilogram",
+        "factor": 1000.0
+       }
+      },
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 12,
+       "stepType": {
+        "stepTypeId": 5,
+        "stepTypeKey": "rest"
+       },
+       "endCondition": {
+        "conditionTypeId": 2,
+        "conditionTypeKey": "time"
+       },
+       "endConditionValue": 120.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Descanso (LAP para saltar)",
+       "category": null,
+       "exerciseName": null
+      }
+     ]
+    },
+    {
+     "type": "RepeatGroupDTO",
+     "stepOrder": 13,
+     "stepType": {
+      "stepTypeId": 6,
+      "stepTypeKey": "repeat"
+     },
+     "numberOfIterations": 3,
+     "smartRepeat": false,
+     "childStepId": 1,
+     "workoutSteps": [
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 14,
+       "stepType": {
+        "stepTypeId": 3,
+        "stepTypeKey": "interval"
+       },
+       "endCondition": {
+        "conditionTypeId": 1,
+        "conditionTypeKey": "lap.button"
+       },
+       "endConditionValue": null,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "SS A1 · Dominada supina — reps a RIR 2. Anota cuántas. LAP al terminar.",
+       "category": "PULL_UP",
+       "exerciseName": "CHIN_UP"
+      },
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 15,
+       "stepType": {
+        "stepTypeId": 3,
+        "stepTypeKey": "interval"
+       },
+       "endCondition": {
+        "conditionTypeId": 10,
+        "conditionTypeKey": "reps"
+       },
+       "endConditionValue": 20.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "SS A2 · Press Pallof — 10 por lado, pausa 2 s al frente",
+       "category": "CORE",
+       "exerciseName": null
+      },
+      {
+       "type": "ExecutableStepDTO",
+       "stepOrder": 16,
+       "stepType": {
+        "stepTypeId": 5,
+        "stepTypeKey": "rest"
+       },
+       "endCondition": {
+        "conditionTypeId": 2,
+        "conditionTypeKey": "time"
+       },
+       "endConditionValue": 75.0,
+       "targetType": {
+        "workoutTargetTypeId": 1,
+        "workoutTargetTypeKey": "no.target"
+       },
+       "description": "Descanso de la ronda (LAP para saltar)",
+       "category": null,
+       "exerciseName": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
