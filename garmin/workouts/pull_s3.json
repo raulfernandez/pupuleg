@@ -1,6 +1,6 @@
 {
  "workoutName": "R90 Fuerza · Pull S3",
- "description": "S3 · Martes 6:30 · ~50 min. Trap bar asas altas + dominadas + SS remo/face pull + SS curl/granjero.",
+ "description": "S3 · Martes 6:30 · ~50 min. Peso muerto + dominadas + SS remo/face pull + SS curl/granjero.",
  "sportType": {
   "sportTypeId": 5,
   "sportTypeKey": "strength_training"
@@ -49,9 +49,9 @@
       "workoutTargetTypeId": 1,
       "workoutTargetTypeKey": "no.target"
      },
-     "description": "Peso muerto trap bar (asas bajas) ★ — Aproximación: 60×5 · 92,5×3",
+     "description": "Peso muerto con barra ★ — Aproximación: 60×5 · 92,5×3",
      "category": "DEADLIFT",
-     "exerciseName": "TRAP_BAR_DEADLIFT"
+     "exerciseName": "BARBELL_DEADLIFT"
     },
     {
      "type": "RepeatGroupDTO",
@@ -80,9 +80,9 @@
         "workoutTargetTypeId": 1,
         "workoutTargetTypeKey": "no.target"
        },
-       "description": "Trap bar asas bajas ★ · 122,5 kg — 3×3 · RPE 7. Espalda neutra; si se redondea, fin de serie.",
+       "description": "Peso muerto con barra ★ · 122,5 kg — 3×3 · RPE 7. Espalda neutra; si se redondea, fin de serie.",
        "category": "DEADLIFT",
-       "exerciseName": "TRAP_BAR_DEADLIFT",
+       "exerciseName": "BARBELL_DEADLIFT",
        "weightValue": 122.5,
        "weightUnit": {
         "unitId": 8,

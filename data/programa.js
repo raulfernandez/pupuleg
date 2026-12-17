@@ -128,7 +128,7 @@ export const PROGRAMA = {
         "pull.5",
         "pull.6"
       ],
-      "nota": "Lumbar: fuera peso muerto convencional, RDL con barra y Pendlay hasta 4 semanas seguidas sin dolor. La vuelta es RDL con mancuernas 3 × 10 · RPE 6."
+      "nota": "Lumbar: fuera RDL con barra y Pendlay hasta 4 semanas seguidas sin dolor; la vuelta es RDL con mancuernas 3 × 10 · RPE 6. El peso muerto se queda con RPE 7 de techo y sin serie top."
     },
     {
       "id": "legs",
@@ -295,14 +295,14 @@ export const PROGRAMA = {
       "principal": true,
       "patron": "bisagra-cadera",
       "variantes": [
+        "peso-muerto-convencional",
         "peso-muerto-trap-bar",
-        "peso-muerto-trap-bar-alto",
         "rdl-mancuernas"
       ],
       "varianteDefaultPorFase": {
-        "empujar": "peso-muerto-trap-bar",
-        "sostener": "peso-muerto-trap-bar",
-        "rematar": "peso-muerto-trap-bar"
+        "empujar": "peso-muerto-convencional",
+        "sostener": "peso-muerto-convencional",
+        "rematar": "peso-muerto-convencional"
       },
       "prescripcion": {
         "series": 3,
@@ -333,8 +333,8 @@ export const PROGRAMA = {
           "carga": "3 × 3 @ 110 kg"
         }
       ],
-      "referencia": "Última: 120 × 5 × 4 (15 dic). RM est. ~135-140 kg. RPE 7 como techo y sin serie top, por la lumbar.",
-      "porque": "Asas bajas, como vienes tirando sin dolor. Si la lumbar avisa, asas altas: menos recorrido y menos flexión."
+      "referencia": "Última: 120 × 5 × 4 con barra olímpica (15 dic). RM est. ~135-140 kg. RPE 7 como techo y sin serie top, por la lumbar.",
+      "porque": "Convencional con barra olímpica, como vienes tirando sin dolor. Si la lumbar avisa, trap bar: torso más vertical y menos cizalla."
     },
     {
       "id": "pull.2",
@@ -695,7 +695,7 @@ export const PROGRAMA = {
         "repsMax": "10/lado",
         "carga": "Pausa 2 s al frente"
       },
-      "porque": "Anti-rotación sin carga espinal: el core que protege la lumbar en sentadilla y trap bar."
+      "porque": "Anti-rotación sin carga espinal: el core que protege la lumbar en sentadilla y peso muerto."
     }
   ],
   "ejercicios": {
@@ -1202,7 +1202,7 @@ export const PROGRAMA = {
         "id": "B",
         "ejercicios": [
           {
-            "nombre": "Peso muerto trap bar (o RDL)",
+            "nombre": "Peso muerto (o RDL)",
             "prescripcion": "3 × 6 · RPE 7"
           },
           {
@@ -1233,7 +1233,7 @@ export const PROGRAMA = {
     "proximidadFallo": [
       {
         "grupo": "★ Básicos",
-        "detalle": "trap bar, sentadilla, banca, militar",
+        "detalle": "peso muerto, sentadilla, banca, militar",
         "regla": "En el bloque de fuerza el RPE lo marca la onda: 7 → 7,5 → 8 (RIR 3 → 2). Nunca fallo. El coste de fatiga de una serie al fallo en sentadilla es desproporcionado respecto al estímulo adicional."
       },
       {
@@ -1297,7 +1297,7 @@ export const PROGRAMA = {
         },
         {
           "señal": "Dolor lumbar irradiado, hormigueo o dolor nocturno",
-          "accion": "Fuera trap bar y sentadilla (hack + prensa) y al fisio o al médico. No es un tema de programa."
+          "accion": "Fuera peso muerto y sentadilla (hack + prensa) y al fisio o al médico. No es un tema de programa."
         }
       ]
     },
