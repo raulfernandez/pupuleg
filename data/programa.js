@@ -65,7 +65,7 @@ export const PROGRAMA = {
       "dia": "Miércoles",
       "sesion": "Cinta Z2 + rectas",
       "hora": "6:30",
-      "notas": "~50 min · 128–138 ppm · 8,3–8,8 km/h"
+      "notas": "~50 min · 128–138 ppm · 8,6–9,0 km/h"
     },
     {
       "dia": "Jueves",
@@ -185,26 +185,26 @@ export const PROGRAMA = {
       "onda": [
         {
           "sem": "S1",
-          "carga": "70 kg"
-        },
-        {
-          "sem": "S2",
           "carga": "75 kg"
         },
         {
-          "sem": "S3",
+          "sem": "S2",
           "carga": "77,5 kg"
         },
         {
+          "sem": "S3",
+          "carga": "82,5 kg"
+        },
+        {
           "sem": "S4",
-          "carga": "82,5 × 2 · 3 × 3 @ 77,5"
+          "carga": "85 × 2 · 3 × 3 @ 82,5"
         },
         {
           "sem": "S5",
-          "carga": "70 kg"
+          "carga": "75 kg"
         }
       ],
-      "referencia": "Sep: 80 × 6 (1RM est. 93-96)",
+      "referencia": "Últimas: 80 × 5 × 4 (10 y 14 dic) · 85 × 5 (30 nov). RM est. ~95 kg",
       "porque": "Mancuernas dan más rango y son la salida si el hombro protesta. Cerrado descarga el hombro y carga tríceps."
     },
     {
@@ -223,7 +223,7 @@ export const PROGRAMA = {
         "repsMax": 5,
         "rpe": 7,
         "descanso": "2,5 min",
-        "carga": "32,5 kg"
+        "carga": "40 kg (haces 40 × 6 × 4)"
       },
       "nota": "Secundario el lunes: el militar pesado va el sábado.",
       "porque": "Sentado quita demanda de core y lumbar — relevante a las 6:30 en ayunas."
@@ -245,7 +245,7 @@ export const PROGRAMA = {
         "repsMax": 8,
         "rpe": "8-9",
         "descanso": "90 s por ronda",
-        "carga": "Misma asistencia o lastre que la última vez"
+        "carga": "+5 kg de lastre (haces 10 a peso corporal)"
       },
       "porque": "La máquina permite carga precisa cuando el lastre se vuelve incómodo."
     },
@@ -285,7 +285,7 @@ export const PROGRAMA = {
         "repsMax": 10,
         "rpe": 9,
         "descanso": "75 s",
-        "carga": "20 kg"
+        "carga": "27,5 kg"
       },
       "porque": "Todas mantienen la cabeza larga en estiramiento, que es el criterio."
     },
@@ -295,14 +295,14 @@ export const PROGRAMA = {
       "principal": true,
       "patron": "bisagra-cadera",
       "variantes": [
-        "peso-muerto-trap-bar-alto",
         "peso-muerto-trap-bar",
+        "peso-muerto-trap-bar-alto",
         "rdl-mancuernas"
       ],
       "varianteDefaultPorFase": {
         "empujar": "peso-muerto-trap-bar",
         "sostener": "peso-muerto-trap-bar",
-        "rematar": "peso-muerto-trap-bar-alto"
+        "rematar": "peso-muerto-trap-bar"
       },
       "prescripcion": {
         "series": 3,
@@ -314,27 +314,27 @@ export const PROGRAMA = {
       "onda": [
         {
           "sem": "S1",
-          "carga": "3 × 5 @ 90 kg"
+          "carga": "3 × 5 @ 110 kg"
         },
         {
           "sem": "S2",
-          "carga": "3 × 5 @ 100 kg"
+          "carga": "3 × 5 @ 115 kg"
         },
         {
           "sem": "S3",
-          "carga": "3 × 3 @ 110 kg"
+          "carga": "3 × 3 @ 122,5 kg"
         },
         {
           "sem": "S4",
-          "carga": "3 × 3 @ 115 kg (solo sin dolor)"
+          "carga": "3 × 3 @ 127,5 kg (solo sin dolor)"
         },
         {
           "sem": "S5",
-          "carga": "3 × 3 @ 90 kg"
+          "carga": "3 × 3 @ 110 kg"
         }
       ],
-      "referencia": "Sep: 120 × 4 asas bajas. Sin top single en este bloque.",
-      "porque": "Asas altas = menos recorrido y menos flexión lumbar. Vuelve a asas bajas en el bloque B si las 5 semanas salen sin dolor."
+      "referencia": "Última: 120 × 5 × 4 (15 dic). RM est. ~135-140 kg. RPE 7 como techo y sin serie top, por la lumbar.",
+      "porque": "Asas bajas, como vienes tirando sin dolor. Si la lumbar avisa, asas altas: menos recorrido y menos flexión."
     },
     {
       "id": "pull.2",
@@ -352,7 +352,7 @@ export const PROGRAMA = {
         "repsMax": 6,
         "rpe": 8,
         "descanso": "2 min",
-        "carga": "Asistida si hace falta: quita asistencia al hacer 6"
+        "carga": "+5 kg de lastre si tus 7 son sin banda"
       },
       "nota": "Si no llegas a 4 limpias, usa la escalera de dominadas de más abajo.",
       "porque": "Agarre neutro descarga el codo; el jalón es la salida si el peso corporal todavía pesa demasiado."
@@ -374,7 +374,7 @@ export const PROGRAMA = {
         "repsMax": 6,
         "rpe": 8,
         "descanso": "75 s por ronda",
-        "carga": "70 kg"
+        "carga": "85 kg (haces 80 × 10)"
       },
       "porque": "Pendlay fuera por la lumbar: polea y remo apoyado en pecho dan la misma espalda sin cizalla."
     },
@@ -394,7 +394,7 @@ export const PROGRAMA = {
         "repsMin": 15,
         "repsMax": 15,
         "rpe": 8,
-        "carga": "La que deje 15 con codos altos"
+        "carga": "25 kg"
       },
       "porque": "Salud de hombro: compensa todo el press del lunes y el sábado."
     },
@@ -415,7 +415,7 @@ export const PROGRAMA = {
         "repsMax": 8,
         "rpe": 9,
         "descanso": "60 s por ronda",
-        "carga": "20 kg + barra"
+        "carga": "30 kg"
       },
       "porque": "Scott fija el codo; martillo entra braquial y antebrazo."
     },
@@ -457,26 +457,26 @@ export const PROGRAMA = {
       "onda": [
         {
           "sem": "S1",
-          "carga": "90 kg"
+          "carga": "100 kg"
         },
         {
           "sem": "S2",
-          "carga": "97,5 kg"
+          "carga": "105 kg"
         },
         {
           "sem": "S3",
-          "carga": "102,5 kg"
+          "carga": "110 kg"
         },
         {
           "sem": "S4",
-          "carga": "110 × 2 · 3 × 3 @ 102,5"
+          "carga": "115 × 2 · 3 × 3 @ 110"
         },
         {
           "sem": "S5",
-          "carga": "90 kg"
+          "carga": "100 kg"
         }
       ],
-      "referencia": "Sep: 110 × 6 (1RM est. ~128). Arranque conservador por la lumbar.",
+      "referencia": "Última: 110 × 5 × 4 (27 nov). RM est. ~125 kg. Pierna solo 4 veces en dos meses: arranque prudente.",
       "porque": "La sentadilla es el ancla del tren inferior. El hack squat entra solo de rescate (sueño ≤2 o lumbar)."
     },
     {
@@ -495,7 +495,7 @@ export const PROGRAMA = {
         "repsMax": 8,
         "rpe": 8,
         "descanso": "2 min",
-        "carga": "200 kg (como lo cuentes en tu máquina)"
+        "carga": "210 kg (200 × 10 en oct)"
       },
       "porque": "Pesado y sin carga espinal: suma volumen de fuerza de cuádriceps después del ★."
     },
@@ -578,26 +578,26 @@ export const PROGRAMA = {
       "onda": [
         {
           "sem": "S1",
-          "carga": "35 kg"
+          "carga": "42,5 kg"
         },
         {
           "sem": "S2",
-          "carga": "37,5 kg"
+          "carga": "45 kg"
         },
         {
           "sem": "S3",
-          "carga": "40 kg"
+          "carga": "47,5 kg"
         },
         {
           "sem": "S4",
-          "carga": "42,5 × 2 · 3 × 3 @ 40"
+          "carga": "50 × 2 · 3 × 3 @ 47,5"
         },
         {
           "sem": "S5",
-          "carga": "35 kg"
+          "carga": "42,5 kg"
         }
       ],
-      "referencia": "Sep: 40 × 8 (1RM est. ~50)",
+      "referencia": "50 × 6 × 4 (21 y 30 nov) · 40-45 × 6 en dic. RM est. ~55-58 kg",
       "porque": "De pie es el press militar de verdad: glúteo y core apretados. Sentado solo si la lumbar avisa."
     },
     {
@@ -620,23 +620,23 @@ export const PROGRAMA = {
       "onda": [
         {
           "sem": "S1",
-          "carga": "75 kg"
-        },
-        {
-          "sem": "S2",
           "carga": "80 kg"
         },
         {
-          "sem": "S3",
+          "sem": "S2",
           "carga": "85 kg"
+        },
+        {
+          "sem": "S3",
+          "carga": "90 kg"
         },
         {
           "sem": "S4",
-          "carga": "85 kg"
+          "carga": "90 kg"
         },
         {
           "sem": "S5",
-          "carga": "2 × 3 @ 75 kg"
+          "carga": "2 × 3 @ 80 kg"
         }
       ],
       "porque": "Segundo estímulo de sentadilla sin fatiga: la pausa quita el rebote y enseña la salida del hoyo."
@@ -656,7 +656,7 @@ export const PROGRAMA = {
         "repsMax": 5,
         "rpe": 7,
         "descanso": "2 min",
-        "carga": "60 kg"
+        "carga": "65 kg"
       },
       "porque": "Segunda exposición de banca con más tríceps y menos hombro."
     },
@@ -1407,7 +1407,7 @@ export const PROGRAMA = {
   },
   "onda": {
     "titulo": "Onda de fuerza · 5 semanas",
-    "intro": "Los ★ no trabajan en rango de repeticiones: siguen una onda. Cada semana bajan las repeticiones y sube la carga; la 5.ª es descarga. El bloque siguiente arranca con +2,5 kg en tren superior y +5 kg en tren inferior sobre la semana 1. Las cargas de partida son las de septiembre menos un 10-15 %: tres meses a medio gas, la lumbar y 106 kg. La semana 1 calibra.",
+    "intro": "Los ★ no trabajan en rango de repeticiones: siguen una onda. Cada semana bajan las repeticiones y sube la carga; la 5.ª es descarga. Las cargas salen de tus sesiones de Garmin de octubre a diciembre: la semana 1 queda en torno al 78 % del RM estimado, justo por debajo de lo que ya mueves, para que la semana 4 lo supere. El bloque siguiente arranca con +2,5 kg en tren superior y +5 kg en tren inferior.",
     "semanas": [
       {
         "id": "S1",
@@ -1439,7 +1439,7 @@ export const PROGRAMA = {
   },
   "cinta": {
     "titulo": "Cinta · ritmos",
-    "intro": "Z2 de trabajo: 128–138 ppm. Con tu FC máxima de 189 y 39 en reposo, Karvonen la pondría en 129–144, pero el 24 de septiembre el pulso empezó a derivar a partir de 136 a ritmo constante. El techo se queda en 138 hasta que los datos digan otra cosa. Manda el pulso, no la velocidad: si tocas 138, baja la cinta 0,2 km/h.",
+    "intro": "Z2 de trabajo: 128–138 ppm. En tus últimas cintas (14 oct, 24 nov, 11 dic) ibas a 8,9–9,1 km/h con el pulso en esa franja, pero en las tres el pulso derivó por encima de 136 a ritmo constante. Arranca a 8,6–9,0 km/h y manda el pulso: si tocas 138, baja la cinta 0,2 km/h.",
     "zona": {
       "min": 128,
       "max": 138
@@ -1456,7 +1456,7 @@ export const PROGRAMA = {
           ],
           [
             "30 min",
-            "Z2 128–138 ppm · arranca a 8,3–8,8 km/h (≈ 7:15–6:50 /km)"
+            "Z2 128–138 ppm · arranca a 8,6–9,0 km/h (≈ 7:00–6:40 /km)"
           ],
           [
             "5 × 20 s",
@@ -1479,7 +1479,7 @@ export const PROGRAMA = {
           ],
           [
             "55 min",
-            "Z2 128–138 ppm · misma velocidad de partida"
+            "Z2 128–138 ppm · 8,6–8,8 km/h"
           ],
           [
             "5 min",
@@ -1490,7 +1490,7 @@ export const PROGRAMA = {
     ],
     "reglas": [
       "Inclinación 1 %, ventilador y agua: la mitad de la deriva de pulso de septiembre fue calor.",
-      "Cadencia objetivo 160–165 spm (estabas en 153): pasos más cortos, menos impacto por zancada a 106 kg.",
+      "Cadencia objetivo 160–165 spm (estás en 150-158): pasos más cortos, menos impacto por zancada a 106 kg.",
       "Desacople por debajo del 5 % dos domingos seguidos → +0,2 km/h la semana siguiente.",
       "Las rectas no son HIIT: 20 s no dan tiempo a que suba el pulso. Son técnica y economía de carrera."
     ],

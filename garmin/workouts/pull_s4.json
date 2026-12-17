@@ -49,7 +49,7 @@
       "workoutTargetTypeId": 1,
       "workoutTargetTypeKey": "no.target"
      },
-     "description": "Peso muerto trap bar ASAS ALTAS ★ — Aproximación: 60×5 · 85×3",
+     "description": "Peso muerto trap bar (asas bajas) ★ — Aproximación: 60×5 · 95×3",
      "category": "DEADLIFT",
      "exerciseName": "TRAP_BAR_DEADLIFT"
     },
@@ -80,10 +80,10 @@
         "workoutTargetTypeId": 1,
         "workoutTargetTypeKey": "no.target"
        },
-       "description": "Trap bar asas altas ★ · 115 kg — 3×3 · RPE 7. Espalda neutra; si se redondea, fin de serie. SOLO si no hay ningún dolor lumbar; si no, repite 110.",
+       "description": "Trap bar asas bajas ★ · 127,5 kg — 3×3 · RPE 7. Espalda neutra; si se redondea, fin de serie. SOLO si no hay ningún dolor lumbar; si no, repite 122,5.",
        "category": "DEADLIFT",
        "exerciseName": "TRAP_BAR_DEADLIFT",
-       "weightValue": 115.0,
+       "weightValue": 127.5,
        "weightUnit": {
         "unitId": 8,
         "unitKey": "kilogram",
@@ -139,9 +139,15 @@
         "workoutTargetTypeId": 1,
         "workoutTargetTypeKey": "no.target"
        },
-       "description": "Dominadas — 4-6 · RPE 8. Asistidas si hace falta; quita asistencia al hacer 6.",
+       "description": "Dominadas +5 kg de lastre (si tus 7 eran sin banda) — 4-6 · RPE 8",
        "category": "PULL_UP",
-       "exerciseName": "BANDED_PULL_UPS"
+       "exerciseName": "WEIGHTED_PULL_UP",
+       "weightValue": 5.0,
+       "weightUnit": {
+        "unitId": 8,
+        "unitKey": "kilogram",
+        "factor": 1000.0
+       }
       },
       {
        "type": "ExecutableStepDTO",
@@ -192,10 +198,10 @@
         "workoutTargetTypeId": 1,
         "workoutTargetTypeKey": "no.target"
        },
-       "description": "SS A1 · Remo en polea sentado · 70 kg — 6 · RIR 1-2",
+       "description": "SS A1 · Remo en polea sentado · 85 kg — 6 · RIR 1-2",
        "category": "ROW",
        "exerciseName": "SEATED_CABLE_ROW",
-       "weightValue": 70.0,
+       "weightValue": 85.0,
        "weightUnit": {
         "unitId": 8,
         "unitKey": "kilogram",
@@ -218,9 +224,15 @@
         "workoutTargetTypeId": 1,
         "workoutTargetTypeKey": "no.target"
        },
-       "description": "SS A2 · Face pull — 15 · codos altos (4.ª ronda: solo remo)",
+       "description": "SS A2 · Face pull · 25 kg — 15 · codos altos (4.ª ronda: solo remo)",
        "category": "ROW",
-       "exerciseName": "FACE_PULL"
+       "exerciseName": "FACE_PULL",
+       "weightValue": 25.0,
+       "weightUnit": {
+        "unitId": 8,
+        "unitKey": "kilogram",
+        "factor": 1000.0
+       }
       },
       {
        "type": "ExecutableStepDTO",
@@ -271,10 +283,10 @@
         "workoutTargetTypeId": 1,
         "workoutTargetTypeKey": "no.target"
        },
-       "description": "SS B1 · Curl barra EZ · 20 kg + barra — 6-8 · RIR 1",
+       "description": "SS B1 · Curl barra EZ · 30 kg — 6-8 · RIR 1",
        "category": "CURL",
        "exerciseName": "BARBELL_BICEPS_CURL",
-       "weightValue": 20.0,
+       "weightValue": 30.0,
        "weightUnit": {
         "unitId": 8,
         "unitKey": "kilogram",
