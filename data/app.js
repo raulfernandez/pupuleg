@@ -259,7 +259,7 @@ function fase2Html(faseId) {
           <span class="day-code" style="font-size:clamp(30px,6vw,52px)">Fase 2 · Sostener</span>
           <span class="day-sub">Plantilla full-body — solo activa del 20 oct al 1 dic</span>
         </summary>
-        <p class="road-intro">${esc(f2.nota)} Suelo de proteína en esta fase: <b>${esc(f2.proteinaMinimaG)} g</b>.</p>
+        <p class="road-intro">${esc(f2.nota)}</p>
         <div class="f2-grid">${diasHtml}</div>
       </details>
     </section>`;
@@ -299,6 +299,15 @@ function cintaHtml() {
         <span class="day-sub">Z2 <b>${esc(c.zona.min)}–${esc(c.zona.max)} ppm</b> · inclinación 1 %</span></div>
       <p class="road-intro">${esc(c.intro)}</p>
       <div class="f2-grid">${ses}</div>
+      ${c.zonas ? `<h3 class="cinta-h">Zonas de FC · FCmáx 189 · FCR 39 (Karvonen)</h3>
+      <div class="table-scroll"><table class="cal-table">
+        <thead><tr><th>Zona</th><th>ppm</th><th>% FC reserva</th><th>% FC máx.</th><th>Uso</th></tr></thead>
+        <tbody>${c.zonas.map((z) => `<tr class="${z.destacada ? 'is-today' : ''}"><td>${esc(z.zona)}</td><td>${esc(z.ppm)}</td><td>${esc(z.fcr)}</td><td>${esc(z.fcmax)}</td><td>${esc(z.uso)}</td></tr>`).join('')}</tbody>
+      </table></div>` : ''}
+      ${c.garmin ? `<h3 class="cinta-h">Configuración en Garmin Connect</h3>
+      <div class="table-scroll"><table class="cal-table"><tbody>
+        ${c.garmin.map((g) => `<tr><td>${esc(g[0])}</td><td><b>${esc(g[1])}</b></td></tr>`).join('')}
+      </tbody></table></div>` : ''}
       <ul class="cinta-reglas">${c.reglas.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
     </section>`;
 }
