@@ -43,7 +43,9 @@ def main():
         return
 
     g = login()
-    existentes = {w["workoutName"]: w["workoutId"] for w in g.get_workouts(0, 500)}
+    # Llamada directa a la API: las versiones antiguas de garminconnect no tienen get_workouts()
+    lista = g.garth.connectapi("/workout-service/workouts", params={"start": 0, "limit": 500}) or []
+    existentes = {w["workoutName"]: w["workoutId"] for w in lista}
     ids = {}
     for f in ficheros:
         w = json.loads((AQUI / "workouts" / f).read_text())
