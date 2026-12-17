@@ -51,10 +51,24 @@ function fmtRango(min, max) {
 }
 
 function fmtPrescripcion(p) {
-  let out = `${p.series} × ${fmtRango(p.repsMin, p.repsMax)}`;
+  let out = p.series === 'Onda'
+    ? `Onda · ${fmtRango(p.repsMin, p.repsMax)} reps`
+    : `${p.series} × ${fmtRango(p.repsMin, p.repsMax)}`;
   if (p.rpe !== undefined) out += ` · RPE ${p.rpe}`;
-  if (p.descansoMin !== undefined) out += ` · descanso ${fmtRango(p.descansoMin, p.descansoMax)} min`;
+  if (p.descanso) out += ` · descanso ${p.descanso}`;
+  else if (p.descansoMin !== undefined) out += ` · descanso ${fmtRango(p.descansoMin, p.descansoMax)} min`;
   return out;
+}
+
+function ondaTablaHtml(slot) {
+  if (!slot.onda) return '';
+  const semanas = PROGRAMA.onda ? PROGRAMA.onda.semanas : [];
+  const filas = slot.onda.map((o) => {
+    const sem = semanas.find((x) => x.id === o.sem);
+    const esquema = slot.principal && sem ? `<td class="muted">${esc(sem.esquema)} · RPE ${esc(sem.rpe)}</td>` : '';
+    return `<tr><td><b>${esc(o.sem)}</b></td>${esquema}<td class="onda-carga">${esc(o.carga)}</td></tr>`;
+  }).join('');
+  return `<table class="onda-table"><tbody>${filas}</tbody></table>`;
 }
 
 function variantePrincipalActiva(slot, faseId) {
@@ -128,7 +142,8 @@ function cardHtml(slotId, faseId, bloqueId) {
   const { base, activa, ajustada } = prescripcionActiva(slot, faseId);
   const f = fase(faseId);
 
-  let prescHtml = `<p class="presc">${esc(fmtPrescripcion(activa))}</p>`;
+  const cargaTxt = activa.carga ? `<span class="presc-carga">${esc(activa.carga)}</span>` : '';
+  let prescHtml = `<p class="presc">${esc(fmtPrescripcion(activa))}${cargaTxt}</p>`;
   if (ajustada) {
     prescHtml = `
       <p class="presc is-ajustada">
@@ -143,8 +158,14 @@ function cardHtml(slotId, faseId, bloqueId) {
       ${frameHtml(ej, ej.nombre)}
       <div class="body">
         <h3>${esc(ej.nombre)}</h3>
-        ${slot.principal ? '<span class="tag">Levantamiento principal</span>' : ''}
+        <div class="tags">
+          ${slot.principal ? '<span class="tag">Levantamiento principal</span>' : ''}
+          ${slot.superserie ? `<span class="tag tag-ss">Superserie ${esc(slot.superserie)}</span>` : ''}
+        </div>
         ${prescHtml}
+        ${ondaTablaHtml(slot)}
+        ${slot.referencia ? `<p class="ref">${esc(slot.referencia)}</p>` : ''}
+        ${slot.nota ? `<p class="ref">${esc(slot.nota)}</p>` : ''}
         <p class="cue">${esc(ej.ejecucion)}</p>
         ${disclosureHtml(slot, faseId, varianteId)}
       </div>
@@ -159,8 +180,9 @@ function diaHtml(dia, faseId, bloqueId) {
     <section class="day" id="${esc(dia.id)}">
       <header class="day-h">
         <span class="day-code">${esc(dia.codigo)}</span>
-        <span class="day-sub">${esc(dia.nombre)} · ${esc(dia.diaSemana)} ${esc(dia.hora)}</span>
+        <span class="day-sub">${esc(dia.nombre)} · ${esc(dia.diaSemana)} ${esc(dia.hora)}${dia.duracion ? ` · <b>${esc(dia.duracion)}</b> con descansos` : ''}</span>
       </header>
+      ${dia.nota ? `<p class="dia-nota">${esc(dia.nota)}</p>` : ''}
       <div class="grid">${cards}</div>
       ${alt}
     </section>`;
@@ -176,7 +198,7 @@ function calendarioHtml() {
   return `
     <section class="cal" id="calendario">
       <h2 class="section-h">Calendario semanal</h2>
-      <p class="section-lead">La semana real es de 7 días, no de 4. El calentamiento de ${esc(PROGRAMA.calentamiento.minutos)} min es obligatorio en toda sesión de 6:30.</p>
+      <p class="section-lead">Cuatro días de hierro de 60 min como máximo, descansos incluidos, y dos de cinta. El calentamiento de ${esc(PROGRAMA.calentamiento.minutos)} min es obligatorio en toda sesión de 6:30.</p>
       <div class="table-scroll">
         <table class="cal-table">
           <thead><tr><th>Día</th><th>Sesión</th><th>Hora</th><th>Notas</th></tr></thead>
@@ -195,15 +217,15 @@ function heroHtml(faseId) {
     </button>`).join('');
   return `
     <section class="hero">
-      <div class="kick">4 DÍAS · VARIANTES POR BLOQUES · CARGA PROGRESIVA</div>
+      <div class="kick">4 DÍAS · ONDA DE FUERZA · ≤ 60 MIN</div>
       <h1>Push · Pull<span>Legs</span></h1>
-      <p class="lead">Rutina de fuerza montada sobre los cuatro básicos más estudiados, con accesorios elegidos por su rango en posición alargada y un catálogo de variantes que rota por bloques. Cada ejercicio muestra el gesto del movimiento y su prescripción.</p>
+      <p class="lead">Bloque de fuerza (dic 2026): sentadilla, trap bar, banca y militar en onda de 5 semanas con cargas concretas, accesorios en superseries para que cada sesión quepa en una hora, y un catálogo de variantes que rota por bloques. Cada ejercicio muestra el gesto, la prescripción y la carga.</p>
       <div class="fase-tabs">${tabs}</div>
       <p class="fase-resumen"><b>${esc(f.nombre)}</b> · ${esc(f.objetivo)} — ${esc(f.resumen)}</p>
       <div class="params">
         <div><div class="k">Frecuencia</div><div class="v">Lun · Mar · Jue · <em>Sáb</em></div></div>
-        <div><div class="k">3 días (fallback)</div><div class="v">Lun · Mié · Vie</div></div>
-        <div><div class="k">Principales ★</div><div class="v"><em>RPE ${8 + f.mod.rpeDeltaPrincipales}</em> · 3-5 min</div></div>
+        <div><div class="k">Duración</div><div class="v"><em>≤ 60 min</em> con descansos</div></div>
+        <div><div class="k">Principales ★</div><div class="v"><em>Onda RPE 7 → 8</em> · 3 min</div></div>
         <div><div class="k">Descarga</div><div class="v">${esc(PROGRAMA.reglas.descarga.frecuencia.split('.')[0])}</div></div>
       </div>
       <div class="bloque-select">
@@ -240,6 +262,44 @@ function fase2Html(faseId) {
         <p class="road-intro">${esc(f2.nota)} Suelo de proteína en esta fase: <b>${esc(f2.proteinaMinimaG)} g</b>.</p>
         <div class="f2-grid">${diasHtml}</div>
       </details>
+    </section>`;
+}
+
+function ondaHtml() {
+  const o = PROGRAMA.onda;
+  if (!o) return '';
+  const filas = o.semanas.map((s) => `<tr><td>${esc(s.id)}</td><td>${esc(s.esquema)}</td><td>RPE ${esc(s.rpe)}</td></tr>`).join('');
+  return `
+    <section class="cal" id="onda">
+      <h2 class="section-h">${esc(o.titulo)}</h2>
+      <p class="section-lead">${esc(o.intro)}</p>
+      <div class="table-scroll">
+        <table class="cal-table">
+          <thead><tr><th>Semana</th><th>Esquema</th><th>Esfuerzo</th></tr></thead>
+          <tbody>${filas}</tbody>
+        </table>
+      </div>
+      <p class="cue cal-warmup">${esc(o.regla)}</p>
+    </section>`;
+}
+
+function cintaHtml() {
+  const c = PROGRAMA.cinta;
+  if (!c) return '';
+  const ses = c.sesiones.map((s) => `
+    <div class="f2-dia">
+      <h4>${esc(s.dia)} · ${esc(s.nombre)} <span class="muted">· ${esc(s.duracion)}</span></h4>
+      <table class="f2-table"><tbody>
+        ${s.pasos.map((p) => `<tr><td>${esc(p[1])}</td><td>${esc(p[0])}</td></tr>`).join('')}
+      </tbody></table>
+    </div>`).join('');
+  return `
+    <section class="road" id="cinta">
+      <div class="day-h"><span class="day-code" style="font-size:clamp(30px,6vw,52px)">${esc(c.titulo)}</span>
+        <span class="day-sub">Z2 <b>${esc(c.zona.min)}–${esc(c.zona.max)} ppm</b> · inclinación 1 %</span></div>
+      <p class="road-intro">${esc(c.intro)}</p>
+      <div class="f2-grid">${ses}</div>
+      <ul class="cinta-reglas">${c.reglas.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
     </section>`;
 }
 
@@ -344,7 +404,9 @@ function render() {
   app.innerHTML = `
     ${heroHtml(faseId)}
     ${calendarioHtml()}
+    ${ondaHtml()}
     ${diasHtml}
+    ${cintaHtml()}
     ${fase2Html(faseId)}
     ${reglasHtml()}
     ${autorregulacionHtml()}
@@ -353,7 +415,7 @@ function render() {
     <div class="foot">
       Imágenes de demostración: dataset libre <a href="https://github.com/yuhonas/free-exercise-db">free-exercise-db</a>.
       Bases navegables con vídeo: <a href="https://musclewiki.com/exercises">MuscleWiki</a> · <a href="https://www.jefit.com/exercises">JEFIT</a>.
-      Detalle completo del programa: <a href="docs/plan-v2.md">docs/plan-v2.md</a>.
+      Programa base: <a href="docs/plan-v2.md">docs/plan-v2.md</a> · bloque de fuerza dic 2026: <a href="docs/fuerza-dic26.md">docs/fuerza-dic26.md</a>.
     </div>`;
 
   app.querySelectorAll('.fase-tab').forEach((btn) => {
@@ -361,7 +423,7 @@ function render() {
       estado.faseId = btn.dataset.fase;
       guardarEstado(estado);
       render();
-      document.getElementById(btn.dataset.fase === 'sostener' ? 'fase2' : 'pull')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById(btn.dataset.fase === 'sostener' ? 'fase2' : 'push')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
   app.querySelectorAll('.bloque-tab').forEach((btn) => {
