@@ -55,11 +55,11 @@ CAL = "6-8 min: 3-4 min bici o remo suave + McGill big 3 (curl-up, plancha later
 ONDA = {1: (4, 5, "7", None), 2: (4, 4, "7,5", None), 3: (5, 3, "8", None), 4: (3, 3, "8", 2), 5: (3, 3, "6", None)}
 MAIN = {  # S1..S5 cargas de trabajo; S4: (top, backoff)
     "banca": [75, 77.5, 82.5, (85, 82.5), 75],
-    "sentadilla": [100, 105, 110, (115, 110), 100],
+    "sentadilla": [105, 110, 115, (120, 115), 105],
     "militar": [42.5, 45, 47.5, (50, 47.5), 42.5],
 }
 TRAP = {1: (3, 5, 110, "6-7"), 2: (3, 5, 115, "7"), 3: (3, 3, 122.5, "7"), 4: (3, 3, 127.5, "7"), 5: (3, 3, 110, "6")}
-PAUSA = {1: (3, 80), 2: (3, 85), 3: (3, 90), 4: (3, 90), 5: (2, 80)}
+PAUSA = {1: (3, 85), 2: (3, 90), 3: (3, 95), 4: (3, 95), 5: (2, 85)}
 
 def main_lift(b, wk, key, nombre, cat, ex):
     series, reps, rpe, top = ONDA[wk]
@@ -102,7 +102,7 @@ def pull(wk):
     tag = "DESCARGA · " if wk == 5 else ""
     s.append(repeat(b, series, lambda: [step(b, "interval", "reps", float(reps), f"{tag}Peso muerto con barra ★ · {fmt(kg)} kg — {series}×{reps} · RPE {rpe}. Espalda neutra; si se redondea, fin de serie.{extra}", "DEADLIFT", "BARBELL_DEADLIFT", kg), rest(b, 180)]))
     n = 2 if wk == 5 else 4
-    s.append(repeat(b, n, lambda: [step(b, "interval", "reps", 5.0, "Dominadas +5 kg de lastre (si tus 7 eran sin banda) — 4-6 · RPE 8", "PULL_UP", "WEIGHTED_PULL_UP", 5), rest(b, 120)]))
+    s.append(repeat(b, n, lambda: [step(b, "interval", "reps", 5.0, "Dominadas con goma negra (la más fina) — 5-8 · RPE 8. 3×8 limpias → sin goma.", "PULL_UP", "BANDED_PULL_UPS"), rest(b, 120)]))
     s.append(repeat(b, n, lambda: [
         step(b, "interval", "reps", 6.0, "SS A1 · Remo en polea sentado · 85 kg — 6 · RIR 1-2", "ROW", "SEATED_CABLE_ROW", 85),
         step(b, "interval", "reps", 15.0, "SS A2 · Face pull · 25 kg — 15 · codos altos (4.ª ronda: solo remo)", "ROW", "FACE_PULL", 25),
@@ -135,7 +135,7 @@ def fuerzab(wk):
     n = 2 if wk == 5 else 3
     s.append(repeat(b, n, lambda: [step(b, "interval", "reps", 5.0, "Press banca agarre cerrado · 65 kg — 5 · RPE 7", "BENCH_PRESS", "CLOSE_GRIP_BARBELL_BENCH_PRESS", 65), rest(b, 120)]))
     s.append(repeat(b, n, lambda: [
-        step(b, "interval", "lap.button", None, "SS A1 · Dominada supina — reps a RIR 2. Anota cuántas. LAP al terminar.", "PULL_UP", "CHIN_UP"),
+        step(b, "interval", "lap.button", None, "SS A1 · Dominada supina (goma negra si hace falta) — reps a RIR 2. Anota cuántas. LAP al terminar.", "PULL_UP", "CHIN_UP"),
         step(b, "interval", "reps", 20.0, "SS A2 · Press Pallof — 10 por lado, pausa 2 s al frente", "CORE", None),
         rest(b, 75, "Descanso de la ronda (LAP para saltar)")]))
     return s

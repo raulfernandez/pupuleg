@@ -128,7 +128,7 @@
       "workoutTargetTypeId": 1,
       "workoutTargetTypeKey": "no.target"
      },
-     "description": "Sentadilla con pausa — Aproximación: barra×8 · 55×3",
+     "description": "Sentadilla con pausa — Aproximación: barra×8 · 57,5×3",
      "category": "SQUAT",
      "exerciseName": "BARBELL_BACK_SQUAT"
     },
@@ -159,10 +159,10 @@
         "workoutTargetTypeId": 1,
         "workoutTargetTypeKey": "no.target"
        },
-       "description": "Sentadilla con PAUSA 2 s abajo · 90 kg — 3 · RPE 7. Sin rebote.",
+       "description": "Sentadilla con PAUSA 2 s abajo · 95 kg — 3 · RPE 7. Sin rebote.",
        "category": "SQUAT",
        "exerciseName": "BARBELL_BACK_SQUAT",
-       "weightValue": 90.0,
+       "weightValue": 95.0,
        "weightUnit": {
         "unitId": 8,
         "unitKey": "kilogram",
@@ -277,7 +277,7 @@
         "workoutTargetTypeId": 1,
         "workoutTargetTypeKey": "no.target"
        },
-       "description": "SS A1 · Dominada supina — reps a RIR 2. Anota cuántas. LAP al terminar.",
+       "description": "SS A1 · Dominada supina (goma negra si hace falta) — reps a RIR 2. Anota cuántas. LAP al terminar.",
        "category": "PULL_UP",
        "exerciseName": "CHIN_UP"
       },

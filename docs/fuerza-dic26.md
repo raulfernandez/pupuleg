@@ -8,7 +8,7 @@
 | Básico | Última referencia | RM estimado |
 |---|---|---|
 | Press banca | 80 × 5 × 4 (10 y 14 dic) · 85 × 5 (30 nov) | ~95 kg |
-| Sentadilla | 110 × 5 × 4 (27 nov) | ~125 kg |
+| Sentadilla | 140 × 1 (1 nov) · 110 × 5 × 4 (27 nov) | ~135-140 kg |
 | Press militar | 50 × 6 × 4 (21 y 30 nov) · 40-45 × 6 (dic) | ~55-58 kg |
 | Peso muerto (barra olímpica) | 120 × 5 × 4 (15 dic) | ~135-140 kg |
 
@@ -37,17 +37,17 @@ Bloque siguiente: +2,5 kg (tren superior) / +5 kg (tren inferior). Serie a más 
 | Básico | S1 | S2 | S3 | S4 | S5 |
 |---|---|---|---|---|---|
 | Press banca (Lun) | 75 | 77,5 | 82,5 | 85×2 + 3×3 @82,5 | 75 |
-| Sentadilla (Jue) | 100 | 105 | 110 | 115×2 + 3×3 @110 | 100 |
+| Sentadilla (Jue) | 105 | 110 | 115 | 120×2 + 3×3 @115 | 105 |
 | Peso muerto con barra (Mar) | 3×5 @110 | 3×5 @115 | 3×3 @122,5 | 3×3 @127,5 solo sin dolor | 3×3 @110 |
 | Press militar de pie (Sáb) | 42,5 | 45 | 47,5 | 50×2 + 3×3 @47,5 | 42,5 |
-| Sentadilla con pausa (Sáb) | 3×3 @80 | @85 | @90 | @90 | 2×3 @80 |
+| Sentadilla con pausa (Sáb) | 3×3 @85 | @90 | @95 | @95 | 2×3 @85 |
 
 ## Sesiones
 
 Descansos: básicos 3 min · secundarios 2-2,5 min · superseries 60-90 s por ronda. Accesorios a RIR 1-2. McGill big 3 en cada calentamiento.
 
 - **PUSH:** banca (onda) · militar 3×5 @40 · SS fondos 3×6-8 +5 kg + laterales 3×12-15 @5 · extensión tríceps sobre la cabeza 2×8-10 @27,5
-- **PULL:** peso muerto con barra (onda) · dominadas 4×4-6 +5 kg · SS remo polea 4×6 @85 + face pull 3×15 @25 · SS curl EZ 3×6-8 @30 + paseo del granjero 3×30 m 2×32 kg
+- **PULL:** peso muerto con barra (onda) · dominadas 4×5-8 con goma negra (3×8 → sin goma) · SS remo polea 4×6 @85 + face pull 3×15 @25 · SS curl EZ 3×6-8 @30 + paseo del granjero 3×30 m 2×32 kg
 - **LEGS:** sentadilla (onda) · hack squat 3×6-8 @210 · búlgara 3×6/pierna 2×16 kg · SS curl femoral 3×8 @60 + gemelo 3×8-10
 - **FUERZA B:** militar de pie (onda) · sentadilla con pausa 3×3 · banca cerrado 3×5 @65 · SS dominada supina 3 × RIR 2 + Pallof 3×10/lado
 
