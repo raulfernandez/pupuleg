@@ -259,20 +259,14 @@
         "conditionTypeId": 10,
         "conditionTypeKey": "reps"
        },
-       "endConditionValue": 7.0,
+       "endConditionValue": 8.0,
        "targetType": {
         "workoutTargetTypeId": 1,
         "workoutTargetTypeKey": "no.target"
        },
-       "description": "SS A1 · Fondos en paralelas +5 kg de lastre — 6-8 · RIR 1-2",
+       "description": "SS A1 · Fondos con goma negra (la más fina) — 6-10 · RIR 1-2. 3×10 limpias → sin goma.",
        "category": "TRICEPS_EXTENSION",
-       "exerciseName": "BODY_WEIGHT_DIP",
-       "weightValue": 5.0,
-       "weightUnit": {
-        "unitId": 8,
-        "unitKey": "kilogram",
-        "factor": 1000.0
-       }
+       "exerciseName": "BODY_WEIGHT_DIP"
       },
       {
        "type": "ExecutableStepDTO",

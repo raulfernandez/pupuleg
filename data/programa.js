@@ -191,19 +191,20 @@ export const PROGRAMA = {
       "patron": "empuje-paralelas",
       "superserie": "A1",
       "variantes": [
-        "fondos-paralelas-lastre",
-        "fondos-maquina",
-        "press-declinado-mancuernas"
+        "fondos-asistidos",
+        "fondos-completos",
+        "fondos-paralelas-lastre"
       ],
       "prescripcion": {
         "series": 3,
         "repsMin": 6,
-        "repsMax": 8,
+        "repsMax": 10,
         "rpe": "8-9",
         "descanso": "90 s por ronda",
-        "carga": "+5 kg de lastre (haces 10 a peso corporal)"
+        "carga": "Goma negra (la más fina)"
       },
-      "porque": "La máquina permite carga precisa cuando el lastre se vuelve incómodo."
+      "porque": "La variante sube con la escalera: asistidos → completos → lastrados. No se salta peldaño.",
+      "nota": "Peldaño 4 de la escalera de fondos. Cuando salgan 3 × 10 limpias con la negra, pasa al peldaño 5: fondos sin goma."
     },
     {
       "id": "push.4",

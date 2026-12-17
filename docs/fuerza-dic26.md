@@ -46,7 +46,7 @@ Bloque siguiente: +2,5 kg (tren superior) / +5 kg (tren inferior). Serie a más 
 
 Descansos: básicos 3 min · secundarios 2-2,5 min · superseries 60-90 s por ronda. Accesorios a RIR 1-2. McGill big 3 en cada calentamiento.
 
-- **PUSH:** banca (onda) · militar 3×5 @40 · SS fondos 3×6-8 +5 kg + laterales 3×12-15 @5 · extensión tríceps sobre la cabeza 2×8-10 @27,5
+- **PUSH:** banca (onda) · militar 3×5 @40 · SS fondos 3×6-10 con goma negra (3×10 → sin goma) + laterales 3×12-15 @5 · extensión tríceps sobre la cabeza 2×8-10 @27,5
 - **PULL:** peso muerto con barra (onda) · dominadas 4×5-8 con goma negra (3×8 → sin goma) · SS remo polea 4×6 @85 + face pull 3×15 @25 · SS curl EZ 3×6-8 @30 + paseo del granjero 3×30 m 2×32 kg
 - **LEGS:** sentadilla (onda) · hack squat 3×6-8 @210 · búlgara 3×6/pierna 2×16 kg · SS curl femoral 3×8 @60 + gemelo 3×8-10
 - **FUERZA B:** militar de pie (onda) · sentadilla con pausa 3×3 · banca cerrado 3×5 @65 · SS dominada supina 3 × RIR 2 + Pallof 3×10/lado
