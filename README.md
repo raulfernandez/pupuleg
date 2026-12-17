@@ -13,6 +13,7 @@ data/programa.js     todo el contenido del programa como datos (fases, slots, ej
 data/app.js          lógica de render: pestañas de fase, selector de bloque A/B/C, disclosure de variantes
 assets/img/          fotos de demostración (inicio/final) por ejercicio, dataset free-exercise-db
 docs/plan-v2.md       especificación completa del programa (fases, catálogo de variantes, reglas)
+docs/fuerza-dic26.md   bloque de fuerza (dic 2026): onda de 5 semanas, cargas, cinta y workouts Garmin
 ruta-a-90.html       plan de pérdida de peso a 90 kg: fases, macros, suplementos, hitos, revisión semanal
 menu.html            menú semanal interactivo (1.850 / 1.500 kcal) con opciones intercambiables y lista de la compra
 ```

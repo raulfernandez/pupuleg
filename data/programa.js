@@ -1,8 +1,8 @@
 // Datos del programa pupuleg v2. Editar aquí no requiere build; index.html los consume vía app.js.
 export const PROGRAMA = {
   "meta": {
-    "version": 2,
-    "actualizado": "2026-09-22",
+    "version": 3,
+    "actualizado": "2026-12-17",
     "atleta": {
       "nacimiento": "1982-11",
       "alturaCm": 182,
@@ -41,15 +41,15 @@ export const PROGRAMA = {
     },
     {
       "id": "rematar",
-      "nombre": "Rematar",
-      "desde": "2026-12-01",
-      "hasta": "2027-03-02",
-      "objetivo": "99,4 → 90,0 kg",
-      "resumen": "Vuelta al PPL de 4 días. Se reintroduce el RPE 8 real en los ★.",
+      "nombre": "Rematar · Fuerza",
+      "desde": "2026-12-21",
+      "hasta": "2027-06-30",
+      "objetivo": "106 → 90 kg",
+      "resumen": "PPL de fuerza: onda de 5 semanas en los ★, sesiones de 60 min como máximo con descansos, cinta Z2 a 128–138 ppm. Sin técnicas de intensidad.",
       "mod": {
         "rpeDeltaPrincipales": 0,
         "volumenPct": 100,
-        "tecnicasIntensidad": true
+        "tecnicasIntensidad": false
       },
       "plantilla": "ppl4"
     }
@@ -59,80 +59,82 @@ export const PROGRAMA = {
       "dia": "Lunes",
       "sesion": "PUSH",
       "hora": "6:30",
-      "notas": "En ayunas"
+      "notas": "~48 min · en ayunas"
     },
     {
       "dia": "Martes",
       "sesion": "PULL",
       "hora": "6:30",
-      "notas": "En ayunas"
+      "notas": "~50 min · en ayunas"
     },
     {
       "dia": "Miércoles",
-      "sesion": "Trail Z2",
+      "sesion": "Cinta Z2 + rectas",
       "hora": "6:30",
-      "notas": "Cardio, nunca HIIT"
+      "notas": "~50 min · 128–138 ppm · 8,3–8,8 km/h"
     },
     {
       "dia": "Jueves",
       "sesion": "LEGS",
       "hora": "6:30",
-      "notas": "En ayunas"
+      "notas": "~50 min · en ayunas"
     },
     {
       "dia": "Viernes",
       "sesion": "Movilidad",
       "hora": "6:30",
-      "notas": ""
+      "notas": "30 min · descarga tras pierna"
     },
     {
       "dia": "Sábado",
-      "sesion": "Accesorio / bombeo",
+      "sesion": "FUERZA B",
       "hora": "8:30",
-      "notas": "Primer candidato al recorte"
+      "notas": "~50 min · primera en caer"
     },
     {
       "dia": "Domingo",
-      "sesion": "Trail Z2",
+      "sesion": "Cinta Z2 larga",
       "hora": "8:30",
-      "notas": ""
+      "notas": "70 min · mismo techo de pulso"
     }
   ],
   "calentamiento": {
-    "minutos": "8-10",
-    "nota": "Calentamiento de 8-10 min obligatorio a las 6:30. A esa hora la temperatura corporal está en mínimo y los discos intervertebrales están hidratados al máximo: es el peor momento del día para meter carga espinal fría."
+    "minutos": "6-8",
+    "nota": "6-8 min obligatorios a las 6:30: 3-4 min de bici o remo suave, McGill big 3 (curl-up, plancha lateral, bird-dog: 10 s por posición) y las series de aproximación del ★. A esa hora los discos están hidratados al máximo y la lumbar viene de una lesión reciente: es el peor momento del día para meter carga espinal en frío."
   },
   "dias": [
-    {
-      "id": "pull",
-      "codigo": "PULL",
-      "nombre": "Tirón — espalda · bíceps · trapecio",
-      "diaSemana": "Martes",
-      "hora": "6:30",
-      "slots": [
-        "pull.1",
-        "pull.2",
-        "pull.3",
-        "pull.4",
-        "pull.5",
-        "pull.6",
-        "pull.7"
-      ]
-    },
     {
       "id": "push",
       "codigo": "PUSH",
       "nombre": "Empuje — pecho · hombro · tríceps",
       "diaSemana": "Lunes",
       "hora": "6:30",
+      "duracion": "~48 min",
       "slots": [
         "push.1",
         "push.2",
         "push.3",
         "push.4",
-        "push.5",
-        "push.6"
-      ]
+        "push.5"
+      ],
+      "nota": "Press inclinado fuera de este bloque: no cabe en 60 min y el press cerrado del sábado cubre el segundo estímulo de empuje."
+    },
+    {
+      "id": "pull",
+      "codigo": "PULL",
+      "nombre": "Tirón — bisagra · espalda · bíceps · agarre",
+      "diaSemana": "Martes",
+      "hora": "6:30",
+      "duracion": "~50 min",
+      "slots": [
+        "pull.1",
+        "pull.2",
+        "pull.3",
+        "pull.4",
+        "pull.5",
+        "pull.6"
+      ],
+      "nota": "Lumbar: fuera peso muerto convencional, RDL con barra y Pendlay hasta 4 semanas seguidas sin dolor. La vuelta es RDL con mancuernas 3 × 10 · RPE 6."
     },
     {
       "id": "legs",
@@ -140,57 +142,205 @@ export const PROGRAMA = {
       "nombre": "Pierna — cuádriceps · femoral · glúteo · gemelo",
       "diaSemana": "Jueves",
       "hora": "6:30",
+      "duracion": "~50 min",
       "slots": [
         "legs.1",
         "legs.2",
         "legs.3",
         "legs.4",
-        "legs.5",
-        "legs.6"
-      ]
+        "legs.5"
+      ],
+      "nota": "Sin bisagra pesada en pierna mientras la lumbar se consolida: el femoral se trabaja en máquina."
     },
     {
-      "id": "accesorio",
-      "codigo": "OPCIONAL",
-      "nombre": "4º día — accesorio / bombeo · RPE 7-8, sin fallo pesado",
+      "id": "fuerzab",
+      "codigo": "FUERZA B",
+      "nombre": "Segundo estímulo de los básicos · técnica con carga",
       "diaSemana": "Sábado",
       "hora": "8:30",
+      "duracion": "~50 min",
       "slots": [
-        "accesorio.1",
-        "accesorio.2",
-        "accesorio.3",
-        "accesorio.4",
-        "accesorio.5",
-        "accesorio.6"
+        "fb.1",
+        "fb.2",
+        "fb.3",
+        "fb.4",
+        "fb.5"
       ],
+      "nota": "Es la sesión que da frecuencia 2 a sentadilla, banca y militar. También es la primera que cae si la semana se rompe.",
       "alternativaCeroCarga": "20-30 min de cardio suave + movilidad."
     }
   ],
   "slots": [
+    {
+      "id": "push.1",
+      "dia": "push",
+      "principal": true,
+      "patron": "empuje-horizontal",
+      "variantes": [
+        "press-banca-barra",
+        "press-banca-mancuernas",
+        "press-banca-cerrado"
+      ],
+      "prescripcion": {
+        "series": "Onda",
+        "repsMin": 3,
+        "repsMax": 5,
+        "rpe": "7-8",
+        "descanso": "3 min"
+      },
+      "onda": [
+        {
+          "sem": "S1",
+          "carga": "70 kg"
+        },
+        {
+          "sem": "S2",
+          "carga": "75 kg"
+        },
+        {
+          "sem": "S3",
+          "carga": "77,5 kg"
+        },
+        {
+          "sem": "S4",
+          "carga": "82,5 × 2 · 3 × 3 @ 77,5"
+        },
+        {
+          "sem": "S5",
+          "carga": "70 kg"
+        }
+      ],
+      "referencia": "Sep: 80 × 6 (1RM est. 93-96)",
+      "porque": "Mancuernas dan más rango y son la salida si el hombro protesta. Cerrado descarga el hombro y carga tríceps."
+    },
+    {
+      "id": "push.2",
+      "dia": "push",
+      "principal": false,
+      "patron": "empuje-vertical",
+      "variantes": [
+        "press-militar-pie-barra",
+        "press-militar-sentado-mancuernas",
+        "press-arnold"
+      ],
+      "prescripcion": {
+        "series": 3,
+        "repsMin": 5,
+        "repsMax": 5,
+        "rpe": 7,
+        "descanso": "2,5 min",
+        "carga": "32,5 kg"
+      },
+      "nota": "Secundario el lunes: el militar pesado va el sábado.",
+      "porque": "Sentado quita demanda de core y lumbar — relevante a las 6:30 en ayunas y en déficit."
+    },
+    {
+      "id": "push.3",
+      "dia": "push",
+      "principal": false,
+      "patron": "empuje-paralelas",
+      "superserie": "A1",
+      "variantes": [
+        "fondos-paralelas-lastre",
+        "fondos-maquina",
+        "press-declinado-mancuernas"
+      ],
+      "prescripcion": {
+        "series": 3,
+        "repsMin": 6,
+        "repsMax": 8,
+        "rpe": "8-9",
+        "descanso": "90 s por ronda",
+        "carga": "Misma asistencia o lastre que la última vez"
+      },
+      "porque": "La máquina permite carga precisa cuando el lastre se vuelve incómodo."
+    },
+    {
+      "id": "push.4",
+      "dia": "push",
+      "principal": false,
+      "patron": "deltoides-lateral",
+      "superserie": "A2",
+      "variantes": [
+        "elevaciones-laterales",
+        "lateral-polea-unilateral",
+        "lateral-inclinado-mancuerna"
+      ],
+      "prescripcion": {
+        "series": 3,
+        "repsMin": 12,
+        "repsMax": 15,
+        "rpe": 9,
+        "carga": "5 kg → 6 kg al hacer 15 limpias"
+      },
+      "porque": "La polea da tensión en la posición baja, donde la mancuerna no da nada."
+    },
+    {
+      "id": "push.5",
+      "dia": "push",
+      "principal": false,
+      "patron": "triceps-estirado",
+      "variantes": [
+        "extension-triceps-sobre-cabeza",
+        "press-frances-ez",
+        "extension-triceps-polea"
+      ],
+      "prescripcion": {
+        "series": 2,
+        "repsMin": 8,
+        "repsMax": 10,
+        "rpe": 9,
+        "descanso": "75 s",
+        "carga": "20 kg"
+      },
+      "porque": "Todas mantienen la cabeza larga en estiramiento, que es el criterio."
+    },
     {
       "id": "pull.1",
       "dia": "pull",
       "principal": true,
       "patron": "bisagra-cadera",
       "variantes": [
+        "peso-muerto-trap-bar-alto",
         "peso-muerto-trap-bar",
-        "peso-muerto-convencional",
-        "peso-muerto-sumo"
+        "rdl-mancuernas"
       ],
-      "prescripcion": {
-        "series": 4,
-        "repsMin": 4,
-        "repsMax": 6,
-        "rpe": 8,
-        "descansoMin": 3,
-        "descansoMax": 5
-      },
-      "porque": "Trap bar reduce cizalla lumbar y demanda de movilidad de cadera en frío; permite frecuencia semanal en déficit. El convencional vuelve a ser la referencia en fase 3, cuando hay comida para pagarlo.",
       "varianteDefaultPorFase": {
         "empujar": "peso-muerto-trap-bar",
         "sostener": "peso-muerto-trap-bar",
-        "rematar": "peso-muerto-convencional"
-      }
+        "rematar": "peso-muerto-trap-bar-alto"
+      },
+      "prescripcion": {
+        "series": 3,
+        "repsMin": 3,
+        "repsMax": 5,
+        "rpe": "6-7",
+        "descanso": "3 min"
+      },
+      "onda": [
+        {
+          "sem": "S1",
+          "carga": "3 × 5 @ 90 kg"
+        },
+        {
+          "sem": "S2",
+          "carga": "3 × 5 @ 100 kg"
+        },
+        {
+          "sem": "S3",
+          "carga": "3 × 3 @ 110 kg"
+        },
+        {
+          "sem": "S4",
+          "carga": "3 × 3 @ 115 kg (solo sin dolor)"
+        },
+        {
+          "sem": "S5",
+          "carga": "3 × 3 @ 90 kg"
+        }
+      ],
+      "referencia": "Sep: 120 × 4 asas bajas. Sin top single en este bloque.",
+      "porque": "Asas altas = menos recorrido y menos flexión lumbar. Vuelve a asas bajas en el bloque B si las 5 semanas salen sin dolor."
     },
     {
       "id": "pull.2",
@@ -204,53 +354,42 @@ export const PROGRAMA = {
       ],
       "prescripcion": {
         "series": 4,
-        "repsMin": 5,
-        "repsMax": 8,
-        "rpe": "8-9"
+        "repsMin": 4,
+        "repsMax": 6,
+        "rpe": 8,
+        "descanso": "2,5 min",
+        "carga": "Asistida si hace falta: quita asistencia al hacer 6"
       },
-      "porque": "Agarre neutro descarga el codo; el jalón permite mantener volumen cuando el peso corporal pesa 102 kg."
+      "nota": "Si no llegas a 4 limpias, usa la escalera de dominadas de más abajo.",
+      "porque": "Agarre neutro descarga el codo; el jalón es la salida si el peso corporal todavía pesa demasiado."
     },
     {
       "id": "pull.3",
       "dia": "pull",
       "principal": false,
       "patron": "remo-horizontal",
+      "superserie": "A1",
       "variantes": [
-        "remo-pendlay",
+        "remo-polea-sentado",
         "remo-maquina-pecho",
         "remo-mancuerna-una-mano"
       ],
       "prescripcion": {
-        "series": 3,
+        "series": 4,
         "repsMin": 6,
-        "repsMax": 8,
-        "rpe": 8
+        "repsMax": 6,
+        "rpe": 8,
+        "descanso": "90 s por ronda",
+        "carga": "70 kg"
       },
-      "porque": "El chest-supported elimina la lumbar de la ecuación — es la variante estrella cuando la espalda baja ya lleva peso muerto + RDL."
+      "porque": "Pendlay fuera por la lumbar: polea y remo apoyado en pecho dan la misma espalda sin cizalla."
     },
     {
       "id": "pull.4",
       "dia": "pull",
       "principal": false,
-      "patron": "remo-vertical",
-      "variantes": [
-        "remo-polea-sentado",
-        "jalon-neutro-una-mano",
-        "remo-en-maquina"
-      ],
-      "prescripcion": {
-        "series": 3,
-        "repsMin": 8,
-        "repsMax": 12,
-        "rpe": 9
-      },
-      "porque": "Unilateral corrige asimetrías y da más rango de escápula."
-    },
-    {
-      "id": "pull.5",
-      "dia": "pull",
-      "principal": false,
       "patron": "deltoides-posterior",
+      "superserie": "A2",
       "variantes": [
         "face-pull",
         "pajaros-posterior",
@@ -259,156 +398,50 @@ export const PROGRAMA = {
       "prescripcion": {
         "series": 3,
         "repsMin": 15,
-        "repsMax": 20,
-        "rpe": 8
+        "repsMax": 15,
+        "rpe": 8,
+        "carga": "La que deje 15 con codos altos"
       },
-      "porque": "Rotación de material; mismo objetivo de deltoides posterior."
+      "porque": "Salud de hombro: compensa todo el press del lunes y el sábado."
+    },
+    {
+      "id": "pull.5",
+      "dia": "pull",
+      "principal": false,
+      "patron": "curl-biceps-fijo",
+      "superserie": "B1",
+      "variantes": [
+        "curl-barra-ez",
+        "curl-banco-scott",
+        "curl-martillo"
+      ],
+      "prescripcion": {
+        "series": 3,
+        "repsMin": 6,
+        "repsMax": 8,
+        "rpe": 9,
+        "descanso": "60 s por ronda",
+        "carga": "20 kg + barra"
+      },
+      "porque": "Scott fija el codo; martillo entra braquial y antebrazo."
     },
     {
       "id": "pull.6",
       "dia": "pull",
       "principal": false,
-      "patron": "curl-biceps-fijo",
+      "patron": "carga-agarre",
+      "superserie": "B2",
       "variantes": [
-        "curl-barra-ez",
-        "curl-banco-scott",
-        "curl-arana"
+        "paseo-granjero",
+        "paseo-maleta"
       ],
       "prescripcion": {
         "series": 3,
-        "repsMin": 6,
-        "repsMax": 10,
-        "rpe": 9
+        "repsMin": "30 m",
+        "repsMax": "30 m",
+        "carga": "2 × 32 kg"
       },
-      "porque": "Scott y araña fijan el codo y quitan impulso."
-    },
-    {
-      "id": "pull.7",
-      "dia": "pull",
-      "principal": false,
-      "patron": "curl-biceps-estirado",
-      "variantes": [
-        "curl-inclinado-mancuernas",
-        "curl-bayesian-polea",
-        "curl-martillo"
-      ],
-      "prescripcion": {
-        "series": "2-3",
-        "repsMin": 10,
-        "repsMax": 12,
-        "rpe": "9-10"
-      },
-      "porque": "Bayesian mantiene tensión en el estiramiento, que es donde el bíceps crece. Martillo entra braquial y antebrazo."
-    },
-    {
-      "id": "push.1",
-      "dia": "push",
-      "principal": true,
-      "patron": "empuje-horizontal",
-      "variantes": [
-        "press-banca-barra",
-        "press-banca-mancuernas",
-        "press-banca-cerrado"
-      ],
-      "prescripcion": {
-        "series": 4,
-        "repsMin": 4,
-        "repsMax": 6,
-        "rpe": 8,
-        "descansoMin": 3,
-        "descansoMax": 5
-      },
-      "porque": "Mancuernas dan más rango y son la salida si el hombro protesta. Cerrado descarga el hombro y carga tríceps."
-    },
-    {
-      "id": "push.2",
-      "dia": "push",
-      "principal": true,
-      "patron": "empuje-vertical",
-      "variantes": [
-        "press-militar-pie-barra",
-        "press-militar-sentado-mancuernas",
-        "press-arnold"
-      ],
-      "prescripcion": {
-        "series": 4,
-        "repsMin": 5,
-        "repsMax": 8,
-        "rpe": 8
-      },
-      "porque": "Sentado quita demanda de core y lumbar — relevante a las 6:30 en ayunas y en déficit."
-    },
-    {
-      "id": "push.3",
-      "dia": "push",
-      "principal": false,
-      "patron": "empuje-pectoral-superior",
-      "variantes": [
-        "press-inclinado-mancuernas",
-        "press-inclinado-barra-30",
-        "cruces-polea-abajo-arriba"
-      ],
-      "prescripcion": {
-        "series": 3,
-        "repsMin": 8,
-        "repsMax": 10,
-        "rpe": 9
-      },
-      "porque": "Los cruces son el pectoral superior en máximo estiramiento con tensión constante."
-    },
-    {
-      "id": "push.4",
-      "dia": "push",
-      "principal": false,
-      "patron": "empuje-paralelas",
-      "variantes": [
-        "fondos-paralelas-lastre",
-        "press-declinado-mancuernas",
-        "fondos-maquina"
-      ],
-      "prescripcion": {
-        "series": 3,
-        "repsMin": 8,
-        "repsMax": 12,
-        "rpe": 9
-      },
-      "porque": "La máquina permite carga precisa cuando el lastre se vuelve incómodo."
-    },
-    {
-      "id": "push.5",
-      "dia": "push",
-      "principal": false,
-      "patron": "deltoides-lateral",
-      "variantes": [
-        "elevaciones-laterales",
-        "lateral-polea-unilateral",
-        "lateral-inclinado-mancuerna"
-      ],
-      "prescripcion": {
-        "series": 3,
-        "repsMin": 15,
-        "repsMax": 20,
-        "rpe": "9-10"
-      },
-      "porque": "La polea da tensión en la posición baja, donde la mancuerna no da nada. El lateral inclinado exagera el estiramiento."
-    },
-    {
-      "id": "push.6",
-      "dia": "push",
-      "principal": false,
-      "patron": "triceps-estirado",
-      "variantes": [
-        "extension-triceps-sobre-cabeza",
-        "press-frances-ez",
-        "extension-triceps-polea"
-      ],
-      "prescripcion": {
-        "series": 3,
-        "repsMin": 8,
-        "repsMax": 12,
-        "rpe": 9
-      },
-      "porque": "Todas mantienen la cabeza larga en estiramiento, que es el criterio."
+      "porque": "Agarre, trapecio y core en anti-flexión: la fuerza militar de cargar cosas, con la columna neutra. La maleta añade anti-inclinación."
     },
     {
       "id": "legs.1",
@@ -417,68 +450,87 @@ export const PROGRAMA = {
       "patron": "sentadilla",
       "variantes": [
         "sentadilla-libre-barra",
-        "hack-squat",
-        "sentadilla-frontal"
+        "sentadilla-frontal",
+        "hack-squat"
       ],
       "prescripcion": {
-        "series": 4,
-        "repsMin": 4,
-        "repsMax": 6,
-        "rpe": 8,
-        "descansoMin": 3,
-        "descansoMax": 5
+        "series": "Onda",
+        "repsMin": 3,
+        "repsMax": 5,
+        "rpe": "7-8",
+        "descanso": "3 min"
       },
-      "porque": "La sentadilla se mantiene como ★: ya se cede el convencional al trap bar, y perder los dos patrones de barra en la misma fase es demasiada pérdida de técnica. El hack squat entra solo como sustitución de rescate."
+      "onda": [
+        {
+          "sem": "S1",
+          "carga": "90 kg"
+        },
+        {
+          "sem": "S2",
+          "carga": "97,5 kg"
+        },
+        {
+          "sem": "S3",
+          "carga": "102,5 kg"
+        },
+        {
+          "sem": "S4",
+          "carga": "110 × 2 · 3 × 3 @ 102,5"
+        },
+        {
+          "sem": "S5",
+          "carga": "90 kg"
+        }
+      ],
+      "referencia": "Sep: 110 × 6 (1RM est. ~128). Arranque conservador por la lumbar.",
+      "porque": "La sentadilla es el ancla del tren inferior. El hack squat entra solo de rescate (sueño ≤2 o lumbar)."
     },
     {
       "id": "legs.2",
       "dia": "legs",
       "principal": false,
-      "patron": "bisagra-cadera-legs",
+      "patron": "cuadriceps-maquina",
       "variantes": [
-        "rdl",
-        "rdl-mancuernas",
-        "buenos-dias"
+        "hack-squat",
+        "prensa-piernas",
+        "sentadilla-bulgara"
       ],
       "prescripcion": {
-        "series": 4,
+        "series": 3,
         "repsMin": 6,
         "repsMax": 8,
-        "rpe": 8
+        "rpe": 8,
+        "descanso": "2 min",
+        "carga": "200 kg (como lo cuentes en tu máquina)"
       },
-      "porque": "Mancuernas permiten más rango; buenos días cambian el vector sin cambiar el patrón.",
-      "prescripcionPorFase": {
-        "empujar": {
-          "series": 3,
-          "repsMin": 8,
-          "repsMax": 10,
-          "rpe": 7
-        }
-      }
+      "porque": "Pesado y sin carga espinal: suma volumen de fuerza de cuádriceps después del ★."
     },
     {
       "id": "legs.3",
       "dia": "legs",
       "principal": false,
-      "patron": "cuadriceps-maquina",
+      "patron": "unilateral",
       "variantes": [
-        "hack-squat",
         "sentadilla-bulgara",
-        "prensa"
+        "prensa",
+        "sentadilla-box"
       ],
       "prescripcion": {
         "series": 3,
-        "repsMin": 8,
-        "repsMax": 12,
-        "rpe": 9
+        "repsMin": 6,
+        "repsMax": 6,
+        "rpe": 8,
+        "descanso": "90 s",
+        "carga": "2 × 16 kg · por pierna"
       },
-      "porque": "El hack es mejor que la prensa para cuádriceps: más rango en posición alargada, recorrido guiado y cero carga espinal. Con la máquina disponible, la prensa baja a tercera opción."
+      "porque": "Unilateral: corrige asimetrías y carga la pierna con la mitad de compresión en la columna."
     },
     {
       "id": "legs.4",
       "dia": "legs",
       "principal": false,
       "patron": "femoral",
+      "superserie": "A1",
       "variantes": [
         "curl-femoral-sentado",
         "curl-femoral-tumbado",
@@ -486,149 +538,178 @@ export const PROGRAMA = {
       ],
       "prescripcion": {
         "series": 3,
-        "repsMin": 10,
-        "repsMax": 15,
-        "rpe": "9-10"
+        "repsMin": 8,
+        "repsMax": 8,
+        "rpe": 9,
+        "descanso": "60 s por ronda",
+        "carga": "60 kg"
       },
-      "porque": "Sentado trabaja el femoral con cadera flexionada (más estiramiento); tumbado con cadera extendida. Complementarios, no intercambiables — rotar, no elegir."
+      "porque": "Sentado trabaja el femoral con cadera flexionada (más estiramiento); tumbado con cadera extendida."
     },
     {
       "id": "legs.5",
       "dia": "legs",
       "principal": false,
-      "patron": "cuadriceps-aislamiento",
-      "variantes": [
-        "extension-cuadriceps",
-        "extension-cuadriceps-unilateral",
-        "sissy-squat"
-      ],
-      "prescripcion": {
-        "series": 3,
-        "repsMin": 12,
-        "repsMax": 15,
-        "rpe": 10
-      }
-    },
-    {
-      "id": "legs.6",
-      "dia": "legs",
-      "principal": false,
       "patron": "gemelo",
+      "superserie": "A2",
       "variantes": [
         "gemelo-de-pie",
         "gemelo-prensa",
         "gemelo-unilateral-mancuerna"
       ],
       "prescripcion": {
-        "series": 4,
+        "series": 3,
         "repsMin": 8,
-        "repsMax": 12,
-        "rpe": 9
+        "repsMax": 10,
+        "rpe": 9,
+        "carga": "Pausa 1 s abajo"
       }
     },
     {
-      "id": "accesorio.1",
-      "dia": "accesorio",
-      "principal": false,
-      "patron": "deltoides-lateral",
+      "id": "fb.1",
+      "dia": "fuerzab",
+      "principal": true,
+      "patron": "empuje-vertical",
       "variantes": [
-        "elevaciones-laterales",
-        "lateral-polea-unilateral",
-        "lateral-inclinado-mancuerna"
+        "press-militar-pie-barra",
+        "press-militar-sentado-mancuernas"
       ],
       "prescripcion": {
-        "series": 4,
-        "repsMin": 15,
-        "repsMax": 20
+        "series": "Onda",
+        "repsMin": 3,
+        "repsMax": 5,
+        "rpe": "7-8",
+        "descanso": "3 min"
       },
-      "porque": "El mayor retorno visual de todo el programa en una recomposición: la anchura de hombro es lo que rompe la silueta cuando el peso baja."
+      "onda": [
+        {
+          "sem": "S1",
+          "carga": "35 kg"
+        },
+        {
+          "sem": "S2",
+          "carga": "37,5 kg"
+        },
+        {
+          "sem": "S3",
+          "carga": "40 kg"
+        },
+        {
+          "sem": "S4",
+          "carga": "42,5 × 2 · 3 × 3 @ 40"
+        },
+        {
+          "sem": "S5",
+          "carga": "35 kg"
+        }
+      ],
+      "referencia": "Sep: 40 × 8 (1RM est. ~50)",
+      "porque": "De pie es el press militar de verdad: glúteo y core apretados. Sentado solo si la lumbar avisa."
     },
     {
-      "id": "accesorio.2",
-      "dia": "accesorio",
+      "id": "fb.2",
+      "dia": "fuerzab",
       "principal": false,
-      "patron": "deltoides-posterior",
+      "patron": "sentadilla-tecnica",
       "variantes": [
-        "pajaros-posterior",
-        "face-pull",
-        "pec-deck-invertido"
+        "sentadilla-pausa",
+        "sentadilla-box",
+        "sentadilla-frontal"
       ],
       "prescripcion": {
         "series": 3,
-        "repsMin": 15,
-        "repsMax": 20
+        "repsMin": 3,
+        "repsMax": 3,
+        "rpe": 7,
+        "descanso": "2,5 min"
       },
-      "porque": "Salud de hombro y postura de escritorio."
+      "onda": [
+        {
+          "sem": "S1",
+          "carga": "75 kg"
+        },
+        {
+          "sem": "S2",
+          "carga": "80 kg"
+        },
+        {
+          "sem": "S3",
+          "carga": "85 kg"
+        },
+        {
+          "sem": "S4",
+          "carga": "85 kg"
+        },
+        {
+          "sem": "S5",
+          "carga": "2 × 3 @ 75 kg"
+        }
+      ],
+      "porque": "Segundo estímulo de sentadilla sin fatiga: la pausa quita el rebote y enseña la salida del hoyo."
     },
     {
-      "id": "accesorio.3",
-      "dia": "accesorio",
+      "id": "fb.3",
+      "dia": "fuerzab",
       "principal": false,
-      "patron": "biceps",
+      "patron": "empuje-horizontal-2",
       "variantes": [
-        "curl-martillo",
-        "curl-arana",
-        "curl-bayesian-polea"
+        "press-banca-cerrado",
+        "press-banca-mancuernas"
       ],
       "prescripcion": {
         "series": 3,
-        "repsMin": 12,
-        "repsMax": 15
-      }
+        "repsMin": 5,
+        "repsMax": 5,
+        "rpe": 7,
+        "descanso": "2,5 min",
+        "carga": "60 kg"
+      },
+      "porque": "Segunda exposición de banca con más tríceps y menos hombro."
     },
     {
-      "id": "accesorio.4",
-      "dia": "accesorio",
+      "id": "fb.4",
+      "dia": "fuerzab",
       "principal": false,
-      "patron": "triceps",
+      "patron": "tiron-vertical-2",
+      "superserie": "A1",
       "variantes": [
-        "extension-triceps-polea",
-        "press-frances-ez",
-        "extension-triceps-sobre-cabeza"
+        "dominada-supina",
+        "dominada-neutra-lastrada",
+        "jalon-pecho-pronado-ancho"
       ],
       "prescripcion": {
         "series": 3,
-        "repsMin": 12,
-        "repsMax": 15
-      }
+        "repsMin": "RIR 2",
+        "repsMax": "RIR 2",
+        "descanso": "75 s por ronda"
+      },
+      "porque": "Supina cuesta menos que la pronada y suma repeticiones de calidad sin pisar el martes."
     },
     {
-      "id": "accesorio.5",
-      "dia": "accesorio",
+      "id": "fb.5",
+      "dia": "fuerzab",
       "principal": false,
-      "patron": "gemelo-soleo",
+      "patron": "core-antirrotacion",
+      "superserie": "A2",
       "variantes": [
-        "gemelo-sentado",
-        "gemelo-prensa",
-        "gemelo-unilateral-mancuerna"
-      ],
-      "prescripcion": {
-        "series": 3,
-        "repsMin": 15,
-        "repsMax": 20
-      }
-    },
-    {
-      "id": "accesorio.6",
-      "dia": "accesorio",
-      "principal": false,
-      "patron": "core",
-      "variantes": [
+        "pallof-press",
         "core-rueda-abdominal"
       ],
       "prescripcion": {
         "series": 3,
-        "repsMin": 8,
-        "repsMax": 12
-      }
+        "repsMin": "10/lado",
+        "repsMax": "10/lado",
+        "carga": "Pausa 2 s al frente"
+      },
+      "porque": "Anti-rotación sin carga espinal: el core que protege la lumbar en sentadilla y trap bar."
     }
   ],
   "ejercicios": {
     "peso-muerto-trap-bar": {
       "nombre": "Peso muerto con trap bar (asas bajas)",
       "ejecucion": "Sitúate dentro del trap bar con el pecho alto y agarre en las asas bajas. Empuja el suelo con las piernas y sube el torso casi vertical; la carga cae en línea con tu centro de masa, así que no hace falta echar la cadera tan atrás como en el convencional.",
-      "imagen0": null,
-      "imagen1": null
+      "imagen0": "assets/img/peso-muerto-trap-bar-0.jpeg",
+      "imagen1": "assets/img/peso-muerto-trap-bar-1.jpeg"
     },
     "peso-muerto-convencional": {
       "nombre": "Peso muerto convencional",
@@ -669,8 +750,8 @@ export const PROGRAMA = {
     "remo-maquina-pecho": {
       "nombre": "Remo en máquina apoyado en pecho",
       "ejecucion": "Pecho fijo contra el respaldo, sin ninguna opción de impulso lumbar. Tira de las asas hacia atrás apretando las escápulas y estira completo antes de la siguiente repetición.",
-      "imagen0": null,
-      "imagen1": null
+      "imagen0": "assets/img/remo-maquina-pecho-0.jpeg",
+      "imagen1": "assets/img/remo-maquina-pecho-1.jpeg"
     },
     "remo-mancuerna-una-mano": {
       "nombre": "Remo con mancuerna a una mano",
@@ -765,8 +846,8 @@ export const PROGRAMA = {
     "press-banca-cerrado": {
       "nombre": "Press banca agarre cerrado",
       "ejecucion": "Agarre a la anchura de hombros, codos pegados al cuerpo en la bajada. Empuja llevando el énfasis al tríceps; es la salida cuando el hombro protesta con el agarre ancho.",
-      "imagen0": null,
-      "imagen1": null
+      "imagen0": "assets/img/press-banca-cerrado-0.jpeg",
+      "imagen1": "assets/img/press-banca-cerrado-1.jpeg"
     },
     "press-militar-pie-barra": {
       "nombre": "Press militar de pie con barra",
@@ -867,8 +948,8 @@ export const PROGRAMA = {
     "hack-squat": {
       "nombre": "Hack squat",
       "ejecucion": "Espalda contra el respaldo, pies en el centro de la plataforma. El recorrido guiado quita toda la carga espinal; baja controlado hasta ~90° y empuja con el talón.",
-      "imagen0": null,
-      "imagen1": null
+      "imagen0": "assets/img/hack-squat-0.jpeg",
+      "imagen1": "assets/img/hack-squat-1.jpeg"
     },
     "sentadilla-frontal": {
       "nombre": "Sentadilla frontal",
@@ -897,8 +978,8 @@ export const PROGRAMA = {
     "sentadilla-bulgara": {
       "nombre": "Sentadilla búlgara",
       "ejecucion": "Pie trasero elevado en un banco, peso en la pierna delantera. Baja vertical hasta que la rodilla trasera casi toque el suelo; mantén el torso alto para que no se convierta en bisagra.",
-      "imagen0": null,
-      "imagen1": null
+      "imagen0": "assets/img/sentadilla-bulgara-0.jpeg",
+      "imagen1": "assets/img/sentadilla-bulgara-1.jpeg"
     },
     "prensa": {
       "nombre": "Prensa a una pierna",
@@ -1031,20 +1112,68 @@ export const PROGRAMA = {
       "ejecucion": "Ligera inclinación del torso al frente para cargar el pecho; sube sin bloquear de golpe. Ya estás en la versión del programa.",
       "imagen0": "assets/img/fondos-completos-0.jpeg",
       "imagen1": "assets/img/fondos-completos-1.jpeg"
+    },
+    "peso-muerto-trap-bar-alto": {
+      "nombre": "Peso muerto con trap bar (asas altas)",
+      "ejecucion": "Asas altas: el recorrido arranca unos centímetros más arriba y la cadera no tiene que bajar tanto, que es lo que pide una lumbar recién recuperada. Empuja el suelo con el pecho alto; si la espalda se redondea en una repetición, la serie se acaba ahí.",
+      "imagen0": "assets/img/peso-muerto-trap-bar-alto-0.jpeg",
+      "imagen1": "assets/img/peso-muerto-trap-bar-alto-1.jpeg"
+    },
+    "prensa-piernas": {
+      "nombre": "Prensa de piernas",
+      "ejecucion": "Pies a la anchura de cadera en el centro de la plataforma, lumbar pegada al respaldo. Baja hasta donde la pelvis no se despega del asiento y empuja sin bloquear la rodilla de golpe.",
+      "imagen0": "assets/img/prensa-piernas-0.jpeg",
+      "imagen1": "assets/img/prensa-piernas-1.jpeg"
+    },
+    "paseo-granjero": {
+      "nombre": "Paseo del granjero",
+      "ejecucion": "Una carga pesada en cada mano, hombros abajo y atrás, core apretado como en una plancha. Pasos cortos y rápidos; si el tronco se inclina o la cadera se balancea, sobra peso.",
+      "imagen0": "assets/img/paseo-granjero-0.jpeg",
+      "imagen1": "assets/img/paseo-granjero-1.jpeg"
+    },
+    "paseo-maleta": {
+      "nombre": "Paseo de maleta (un lado)",
+      "ejecucion": "Una sola mancuerna pesada y el tronco no puede inclinarse hacia ella. Trabaja oblicuos y cuadrado lumbar en anti-inclinación; cambia de mano en cada tramo.",
+      "imagen0": null,
+      "imagen1": null
+    },
+    "pallof-press": {
+      "nombre": "Press Pallof",
+      "ejecucion": "De lado a la polea a la altura del pecho, empuja el agarre al frente y aguanta 2 s sin dejar que el tronco gire. Es anti-rotación pura: no compenses con la cadera.",
+      "imagen0": "assets/img/pallof-press-0.jpeg",
+      "imagen1": "assets/img/pallof-press-1.jpeg"
+    },
+    "dominada-supina": {
+      "nombre": "Dominada supina (chin-up)",
+      "ejecucion": "Agarre supino a la anchura de hombros; tira llevando el pecho a la barra y baja a extensión completa. Sin balanceo: si hay que patalear, la serie ha terminado.",
+      "imagen0": "assets/img/dominada-supina-0.jpeg",
+      "imagen1": "assets/img/dominada-supina-1.jpeg"
+    },
+    "sentadilla-pausa": {
+      "nombre": "Sentadilla con pausa (2 s)",
+      "ejecucion": "Baja a profundidad, quédate 2 s quieto abajo sin perder tensión y sube. Sin rebote: obliga a salir del hoyo con fuerza pura y fija la posición.",
+      "imagen0": "assets/img/sentadilla-libre-barra-0.jpeg",
+      "imagen1": "assets/img/sentadilla-libre-barra-1.jpeg"
+    },
+    "sentadilla-box": {
+      "nombre": "Sentadilla al cajón",
+      "ejecucion": "Siéntate atrás sobre un cajón a la altura del paralelo, apoyo breve sin relajarte y sube. Limita la profundidad y la cizalla: es la variante de rescate si la lumbar o la rodilla protestan.",
+      "imagen0": "assets/img/sentadilla-box-0.jpeg",
+      "imagen1": "assets/img/sentadilla-box-1.jpeg"
     }
   },
   "bloques": [
     {
       "id": "A",
-      "semanas": "1-6"
+      "semanas": "1-5"
     },
     {
       "id": "B",
-      "semanas": "7-12"
+      "semanas": "6-10"
     },
     {
       "id": "C",
-      "semanas": "13-18"
+      "semanas": "11-15"
     }
   ],
   "fase2FullBody": {
@@ -1111,8 +1240,8 @@ export const PROGRAMA = {
     "proximidadFallo": [
       {
         "grupo": "★ Básicos",
-        "detalle": "peso muerto, sentadilla, banca, militar",
-        "regla": "RIR 2-3 en fase 1 y 2, RIR 1-2 en fase 3. Nunca fallo. El coste de fatiga de una serie al fallo en sentadilla es desproporcionado respecto al estímulo adicional."
+        "detalle": "trap bar, sentadilla, banca, militar",
+        "regla": "En el bloque de fuerza el RPE lo marca la onda: 7 → 7,5 → 8 (RIR 3 → 2). Nunca fallo. El coste de fatiga de una serie al fallo en sentadilla es desproporcionado respecto al estímulo adicional."
       },
       {
         "grupo": "Accesorios multiarticulares",
@@ -1128,7 +1257,7 @@ export const PROGRAMA = {
     "tecnicasIntensidad": {
       "aplicaA": "Solo en la última serie de: elevaciones laterales, extensiones de cuádriceps, curl de bíceps, gemelo, extensión de tríceps.",
       "limite": "Máximo 2 por sesión.",
-      "prohibido": "Nunca en un ★. Suspendidas por completo en fase 2 y en cualquier semana con puntuación de sueño ≤2."
+      "prohibido": "Nunca en un ★. Fuera del todo en el bloque de fuerza (dic 2026): las sesiones van a 60 min y el estímulo es la carga. Suspendidas también en fase 2 y en cualquier semana con sueño ≤2."
     },
     "ejecucion": {
       "excentrica": "2-3 s en accesorios y aislamientos, 1-2 s en las top de los ★.",
@@ -1139,27 +1268,27 @@ export const PROGRAMA = {
     "progresion": [
       {
         "titulo": "★ Básicos",
-        "detalle": "Doble progresión. Al cerrar el tope del rango en todas las series al RPE objetivo, subir el salto mínimo la semana siguiente."
+        "detalle": "Onda de 5 semanas (ver tabla de la onda). Bloque siguiente: +2,5 kg tren superior, +5 kg tren inferior sobre la semana 1. Serie a más de RPE objetivo +1 → se repite la carga."
       },
       {
         "titulo": "Accesorios",
-        "detalle": "Primero repeticiones y calidad de contracción, después peso."
+        "detalle": "Doble progresión en el rango corto: al cerrar el tope del rango en todas las series a RIR 1-2, subir el salto mínimo."
       },
       {
         "titulo": "En déficit",
-        "detalle": "Mantener la carga ya es progreso. Si a 1.700 kcal de media se conserva el peso en barra y las repeticiones, el programa está funcionando."
+        "detalle": "Superar las cargas de septiembre pesando más y bajando de peso ya es ganar fuerza relativa. No se persiguen PRs a las 6:30 en ayunas."
       }
     ],
     "descarga": {
-      "frecuencia": "Cada 5 semanas en fase 1 y 3 (antes que las 5-6 anteriores; el déficit acorta el ciclo).",
-      "como": "La descarga corta series, no carga: ~50% de las series, mismo peso, RPE 7. Bajar el peso en déficit es la forma más rápida de perder la adaptación."
+      "frecuencia": "Semana 5 de cada onda.",
+      "como": "Los ★ a 3 × 3 con la carga de la semana 1; accesorios a la mitad de series, mismo peso, RPE 7. Bajar el peso en déficit es la forma más rápida de perder la adaptación."
     },
     "autorregulacion": {
       "checkIn": "Anotar cada día, de 1 a 5: sueño · articulaciones · energía.",
       "señales": [
         {
           "señal": "Dos métricas en ≤2",
-          "accion": "Cae el accesorio del sábado y las series top bajan a RPE 6-7 esa semana."
+          "accion": "Cae Fuerza B del sábado y las series top bajan a RPE 6-7 esa semana."
         },
         {
           "señal": "Molestia articular en un patrón",
@@ -1172,20 +1301,24 @@ export const PROGRAMA = {
         {
           "señal": "Tres semanas sin sumar en ningún ★",
           "accion": "Revisar antes el registro de comida que el programa."
+        },
+        {
+          "señal": "Dolor lumbar irradiado, hormigueo o dolor nocturno",
+          "accion": "Fuera trap bar y sentadilla (hack + prensa) y al fisio o al médico. No es un tema de programa."
         }
       ]
     },
     "ordenRecorte": {
       "principio": "Nunca se recorta proteína ni el suelo de 10.000 pasos.",
       "orden": [
-        "El accesorio del sábado",
+        "Fuerza B del sábado",
         "Una de las dos carreras (Mié o Dom)",
-        "Fusionar Push + Pull en una sola sesión de torso"
+        "Fusionar Push + Pull en una sola sesión de torso de 60 min"
       ]
     },
     "rotacion": [
       "Los ★ no rotan dentro de una fase. Son el ancla de la carga progresiva; si rotan, se pierde la referencia. Solo cambian por dolor articular o al cambiar de fase.",
-      "Los accesorios rotan por bloques de 6 semanas (bloque A → B → C), coincidiendo con la descarga.",
+      "Los accesorios rotan por bloques de 5 semanas (bloque A → B → C), coincidiendo con la descarga.",
       "Rotación anticipada: si un accesorio lleva 2 sesiones seguidas sin poder sumar ni una repetición ni un kilo a RPE constante, cambia a la siguiente variante del catálogo en el siguiente bloque.",
       "Máximo 2 accesorios cambiados por día y por bloque. Cambiarlo todo a la vez destruye la capacidad de comparar.",
       "La variante se elige del catálogo, en orden. No es un menú de \"lo que me apetezca hoy\"."
@@ -1278,5 +1411,95 @@ export const PROGRAMA = {
         "cue": "Añade lastre con cinturón cuando superes 10-12 reps a peso corporal. Ya estás en la rutina."
       }
     }
+  },
+  "onda": {
+    "titulo": "Onda de fuerza · 5 semanas",
+    "intro": "Los ★ no trabajan en rango de repeticiones: siguen una onda. Cada semana bajan las repeticiones y sube la carga; la 5.ª es descarga. El bloque siguiente arranca con +2,5 kg en tren superior y +5 kg en tren inferior sobre la semana 1. Las cargas de partida son las de septiembre menos un 10-15 %: tres meses a medio gas, la lumbar y 106 kg. La semana 1 calibra.",
+    "semanas": [
+      {
+        "id": "S1",
+        "esquema": "4 × 5",
+        "rpe": "7"
+      },
+      {
+        "id": "S2",
+        "esquema": "4 × 4",
+        "rpe": "7,5"
+      },
+      {
+        "id": "S3",
+        "esquema": "5 × 3",
+        "rpe": "8"
+      },
+      {
+        "id": "S4",
+        "esquema": "1 × 2 top + 3 × 3",
+        "rpe": "8"
+      },
+      {
+        "id": "S5",
+        "esquema": "3 × 3 descarga",
+        "rpe": "6"
+      }
+    ],
+    "regla": "Si una serie sale más de un punto por encima del RPE objetivo, la carga se repite la semana siguiente. Anota el RIR de la serie top: es el único dato que el reloj no trae."
+  },
+  "cinta": {
+    "titulo": "Cinta · ritmos",
+    "intro": "Z2 de trabajo: 128–138 ppm. Con tu FC máxima de 189 y 39 en reposo, Karvonen la pondría en 129–144, pero el 24 de septiembre el pulso empezó a derivar a partir de 136 a ritmo constante. El techo se queda en 138 hasta que los datos digan otra cosa. Manda el pulso, no la velocidad: si tocas 138, baja la cinta 0,2 km/h.",
+    "zona": {
+      "min": 128,
+      "max": 138
+    },
+    "sesiones": [
+      {
+        "dia": "Miércoles · 6:30",
+        "nombre": "Z2 + rectas",
+        "duracion": "~50 min",
+        "pasos": [
+          [
+            "8 min",
+            "Calentamiento: andando a 6 km/h → trote a 7,5 km/h"
+          ],
+          [
+            "30 min",
+            "Z2 128–138 ppm · arranca a 8,3–8,8 km/h (≈ 7:15–6:50 /km)"
+          ],
+          [
+            "5 × 20 s",
+            "Rectas a 11–12 km/h, cadencia 165+ · 1 min 40 s andando entre cada una"
+          ],
+          [
+            "2 min",
+            "Vuelta a la calma andando"
+          ]
+        ]
+      },
+      {
+        "dia": "Domingo · 8:30",
+        "nombre": "Z2 larga",
+        "duracion": "70 min",
+        "pasos": [
+          [
+            "10 min",
+            "Calentamiento progresivo hasta 8 km/h"
+          ],
+          [
+            "55 min",
+            "Z2 128–138 ppm · misma velocidad de partida"
+          ],
+          [
+            "5 min",
+            "Andando"
+          ]
+        ]
+      }
+    ],
+    "reglas": [
+      "Inclinación 1 %, ventilador y agua: la mitad de la deriva de pulso de septiembre fue calor.",
+      "Cadencia objetivo 160–165 spm (estabas en 153): pasos más cortos, menos impacto por zancada a 106 kg.",
+      "Desacople por debajo del 5 % dos domingos seguidos → +0,2 km/h la semana siguiente.",
+      "Las rectas no son HIIT: 20 s no dan tiempo a que suba el pulso. Son técnica y economía de carrera."
+    ]
   }
 };
