@@ -97,10 +97,10 @@ def push(wk):
 def pull(wk):
     b = B(); s = [step(b, "warmup", "lap.button", None, CAL)]
     series, reps, kg, rpe = TRAP[wk]
-    s.append(step(b, "warmup", "lap.button", None, f"Peso muerto trap bar (asas bajas) ★ — Aproximación: {approach(kg, trap=True)}", "DEADLIFT", "TRAP_BAR_DEADLIFT"))
+    s.append(step(b, "warmup", "lap.button", None, f"Peso muerto con barra ★ — Aproximación: {approach(kg, trap=True)}", "DEADLIFT", "BARBELL_DEADLIFT"))
     extra = " SOLO si no hay ningún dolor lumbar; si no, repite 122,5." if wk == 4 else ""
     tag = "DESCARGA · " if wk == 5 else ""
-    s.append(repeat(b, series, lambda: [step(b, "interval", "reps", float(reps), f"{tag}Trap bar asas bajas ★ · {fmt(kg)} kg — {series}×{reps} · RPE {rpe}. Espalda neutra; si se redondea, fin de serie.{extra}", "DEADLIFT", "TRAP_BAR_DEADLIFT", kg), rest(b, 180)]))
+    s.append(repeat(b, series, lambda: [step(b, "interval", "reps", float(reps), f"{tag}Peso muerto con barra ★ · {fmt(kg)} kg — {series}×{reps} · RPE {rpe}. Espalda neutra; si se redondea, fin de serie.{extra}", "DEADLIFT", "BARBELL_DEADLIFT", kg), rest(b, 180)]))
     n = 2 if wk == 5 else 4
     s.append(repeat(b, n, lambda: [step(b, "interval", "reps", 5.0, "Dominadas +5 kg de lastre (si tus 7 eran sin banda) — 4-6 · RPE 8", "PULL_UP", "WEIGHTED_PULL_UP", 5), rest(b, 120)]))
     s.append(repeat(b, n, lambda: [
@@ -170,7 +170,7 @@ def workout(name, desc, sport, steps, est=None):
 files = []
 DESC = {
     "Push": "Lunes 6:30 · ~48 min. Banca en onda + militar + SS fondos/laterales + tríceps.",
-    "Pull": "Martes 6:30 · ~50 min. Trap bar asas altas + dominadas + SS remo/face pull + SS curl/granjero.",
+    "Pull": "Martes 6:30 · ~50 min. Peso muerto + dominadas + SS remo/face pull + SS curl/granjero.",
     "Legs": "Jueves 6:30 · ~50 min. Sentadilla en onda + hack + búlgara + SS femoral/gemelo.",
     "Fuerza B": "Sábado 8:30 · ~50 min. Militar en onda + sentadilla con pausa + banca cerrado + SS dominada supina/Pallof.",
 }

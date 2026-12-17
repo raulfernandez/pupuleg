@@ -219,7 +219,7 @@ function heroHtml(faseId) {
     <section class="hero">
       <div class="kick">4 DÍAS · ONDA DE FUERZA · ≤ 60 MIN</div>
       <h1>Push · Pull<span>Legs</span></h1>
-      <p class="lead">Bloque de fuerza (dic 2026): sentadilla, trap bar, banca y militar en onda de 5 semanas con cargas concretas, accesorios en superseries para que cada sesión quepa en una hora, y un catálogo de variantes que rota por bloques. Cada ejercicio muestra el gesto, la prescripción y la carga.</p>
+      <p class="lead">Bloque de fuerza (dic 2026): sentadilla, peso muerto, banca y militar en onda de 5 semanas con cargas concretas, accesorios en superseries para que cada sesión quepa en una hora, y un catálogo de variantes que rota por bloques. Cada ejercicio muestra el gesto, la prescripción y la carga.</p>
       <div class="fase-tabs">${tabs}</div>
       <p class="fase-resumen"><b>${esc(f.nombre)}</b> · ${esc(f.objetivo)} — ${esc(f.resumen)}</p>
       <div class="params">
