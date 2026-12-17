@@ -1,53 +1,9 @@
 // Datos del programa pupuleg v2. Editar aquí no requiere build; index.html los consume vía app.js.
 export const PROGRAMA = {
   "meta": {
-    "version": 3,
+    "version": 4,
     "actualizado": "2026-12-17"
   },
-  "fases": [
-    {
-      "id": "empujar",
-      "nombre": "Empujar",
-      "desde": "2026-09-22",
-      "hasta": "2026-10-20",
-      "objetivo": "22 sep → 20 oct",
-      "resumen": "Volumen intacto, intensidad −1 punto en los ★ (RPE 7). PPL de 4 días con variantes por bloque.",
-      "mod": {
-        "rpeDeltaPrincipales": -1,
-        "volumenPct": 100,
-        "tecnicasIntensidad": true
-      },
-      "plantilla": "ppl4"
-    },
-    {
-      "id": "sostener",
-      "nombre": "Sostener",
-      "desde": "2026-10-20",
-      "hasta": "2026-12-01",
-      "objetivo": "Mantener",
-      "resumen": "Nace Alba. 2 full-body/semana, 45 min, sin técnicas de intensidad. Mantener músculo y técnica con el sueño roto.",
-      "mod": {
-        "rpeDeltaPrincipales": -1,
-        "volumenPct": 45,
-        "tecnicasIntensidad": false
-      },
-      "plantilla": "fullbody2"
-    },
-    {
-      "id": "rematar",
-      "nombre": "Rematar · Fuerza",
-      "desde": "2026-12-21",
-      "hasta": "2027-06-30",
-      "objetivo": "Fuerza",
-      "resumen": "PPL de fuerza: onda de 5 semanas en los ★, sesiones de 60 min como máximo con descansos, cinta Z2 a 128–138 ppm. Sin técnicas de intensidad.",
-      "mod": {
-        "rpeDeltaPrincipales": 0,
-        "volumenPct": 100,
-        "tecnicasIntensidad": false
-      },
-      "plantilla": "ppl4"
-    }
-  ],
   "calendario": [
     {
       "dia": "Lunes",
@@ -299,11 +255,6 @@ export const PROGRAMA = {
         "peso-muerto-trap-bar",
         "rdl-mancuernas"
       ],
-      "varianteDefaultPorFase": {
-        "empujar": "peso-muerto-convencional",
-        "sostener": "peso-muerto-convencional",
-        "rematar": "peso-muerto-convencional"
-      },
       "prescripcion": {
         "series": 3,
         "repsMin": 3,
@@ -1160,76 +1111,20 @@ export const PROGRAMA = {
   "bloques": [
     {
       "id": "A",
-      "semanas": "1-5"
+      "semanas": "21 dic – 24 ene",
+      "nota": "Cargas de la onda tal como aparecen."
     },
     {
       "id": "B",
-      "semanas": "6-10"
+      "semanas": "25 ene – 28 feb",
+      "nota": "Onda +2,5 kg en banca y militar, +5 kg en sentadilla y peso muerto sobre la tabla del bloque A. Accesorios: segunda variante."
     },
     {
       "id": "C",
-      "semanas": "11-15"
+      "semanas": "1 mar – 4 abr",
+      "nota": "Onda +5 kg en banca y militar, +10 kg en sentadilla y peso muerto sobre el bloque A. Accesorios: tercera variante."
     }
   ],
-  "fase2FullBody": {
-    "nota": "El objetivo no es progresar: es mantener el músculo y la técnica con 5 horas de sueño roto. Si una semana solo sale una sesión, es una victoria, no un fallo.",
-    "dias": [
-      {
-        "id": "A",
-        "ejercicios": [
-          {
-            "nombre": "Hack squat (o sentadilla)",
-            "prescripcion": "3 × 5-6 · RPE 7"
-          },
-          {
-            "nombre": "Press banca",
-            "prescripcion": "3 × 5-6 · RPE 7"
-          },
-          {
-            "nombre": "Remo apoyado en pecho",
-            "prescripcion": "3 × 8-10 · RPE 8"
-          },
-          {
-            "nombre": "Elevación lateral",
-            "prescripcion": "3 × 15 · RPE 9"
-          },
-          {
-            "nombre": "Curl EZ",
-            "prescripcion": "2 × 10"
-          }
-        ]
-      },
-      {
-        "id": "B",
-        "ejercicios": [
-          {
-            "nombre": "Peso muerto (o RDL)",
-            "prescripcion": "3 × 6 · RPE 7"
-          },
-          {
-            "nombre": "Press militar sentado",
-            "prescripcion": "3 × 6-8 · RPE 7"
-          },
-          {
-            "nombre": "Dominada / jalón",
-            "prescripcion": "3 × 8 · RPE 8"
-          },
-          {
-            "nombre": "Prensa",
-            "prescripcion": "2 × 10-12"
-          },
-          {
-            "nombre": "Extensión de tríceps",
-            "prescripcion": "2 × 12"
-          },
-          {
-            "nombre": "Gemelo",
-            "prescripcion": "2 × 12-15"
-          }
-        ]
-      }
-    ]
-  },
   "reglas": {
     "proximidadFallo": [
       {
@@ -1240,7 +1135,7 @@ export const PROGRAMA = {
       {
         "grupo": "Accesorios multiarticulares",
         "detalle": "remos, jalones, prensa, fondos, press inclinado",
-        "regla": "RIR 1-2 en todas las fases."
+        "regla": "RIR 1-2."
       },
       {
         "grupo": "Aislamientos y máquinas",
@@ -1251,7 +1146,7 @@ export const PROGRAMA = {
     "tecnicasIntensidad": {
       "aplicaA": "Solo en la última serie de: elevaciones laterales, extensiones de cuádriceps, curl de bíceps, gemelo, extensión de tríceps.",
       "limite": "Máximo 2 por sesión.",
-      "prohibido": "Nunca en un ★. Fuera del todo en el bloque de fuerza (dic 2026): las sesiones van a 60 min y el estímulo es la carga. Suspendidas también en fase 2 y en cualquier semana con sueño ≤2."
+      "prohibido": "Nunca en un ★. Fuera del todo en el bloque de fuerza: las sesiones van a 60 min y el estímulo es la carga. Suspendidas también en modo mínimo y en cualquier semana con sueño ≤2."
     },
     "ejecucion": {
       "excentrica": "2-3 s en accesorios y aislamientos, 1-2 s en las top de los ★.",
@@ -1307,11 +1202,12 @@ export const PROGRAMA = {
       "orden": [
         "Fuerza B del sábado",
         "Una de las dos carreras (Mié o Dom)",
-        "Fusionar Push + Pull en una sola sesión de torso de 60 min"
+        "Fusionar Push + Pull en una sola sesión de torso de 60 min",
+        "Si ni así: modo mínimo, dos full-body de 45 min"
       ]
     },
     "rotacion": [
-      "Los ★ no rotan dentro de una fase. Son el ancla de la carga progresiva; si rotan, se pierde la referencia. Solo cambian por dolor articular o al cambiar de fase.",
+      "Los ★ no rotan dentro de un bloque. Son el ancla de la carga progresiva; si rotan, se pierde la referencia. Solo cambian por dolor articular o al cambiar de bloque.",
       "Los accesorios rotan por bloques de 5 semanas (bloque A → B → C), coincidiendo con la descarga.",
       "Rotación anticipada: si un accesorio lleva 2 sesiones seguidas sin poder sumar ni una repetición ni un kilo a RPE constante, cambia a la siguiente variante del catálogo en el siguiente bloque.",
       "Máximo 2 accesorios cambiados por día y por bloque. Cambiarlo todo a la vez destruye la capacidad de comparar.",
@@ -1322,7 +1218,7 @@ export const PROGRAMA = {
     "dominadas": {
       "titulo": "Progresión · Dominadas",
       "intro": "Empieza aquí si no llegas a 2 dominadas limpias. Haz este trabajo 2 veces por semana en el sitio de la dominada lastrada del día PULL, y no tengas prisa: con 43 años y dos parado, el músculo responde antes que el tendón, así que los codos y los hombros marcan el ritmo. Si aparece dolor articular, baja un peldaño.",
-      "notaFase": "Esta progresión es independiente de la fase activa: sigue el mismo criterio en fase 1, 2 y 3.",
+      "notaFase": "Esta progresión es independiente del bloque: sigue su propio ritmo.",
       "peldanos": [
         {
           "num": "1",
@@ -1365,7 +1261,7 @@ export const PROGRAMA = {
     "fondos": {
       "titulo": "Progresión · Fondos",
       "intro": "Mismo criterio: empieza aquí si no controlas 3-5 fondos limpios en paralelas. Al principio baja solo hasta que el brazo quede paralelo al suelo y ve ganando rango sin forzar. Dos sesiones por semana en el sitio de los fondos lastrados del día PUSH.",
-      "notaFase": "Esta progresión es independiente de la fase activa: sigue el mismo criterio en fase 1, 2 y 3.",
+      "notaFase": "Esta progresión es independiente del bloque: sigue su propio ritmo.",
       "peldanos": [
         {
           "num": "1",
@@ -1554,6 +1450,72 @@ export const PROGRAMA = {
         "Objetivo en los entrenos de cinta",
         "Rango personalizado 128–138 (avisa en 138, no en 144)"
       ]
+    ]
+  },
+  "bloque": {
+    "nombre": "Bloque de fuerza",
+    "desde": "2026-12-21",
+    "objetivo": "Superar en la semana 4 las cargas que mueves hoy: banca 85 × 2, sentadilla 120 × 2, militar 50 × 2 a RPE 8.",
+    "resumen": "PPL de fuerza: onda de 5 semanas en los ★, accesorios en superseries, sesiones de 60 min como máximo con descansos y cinta Z2 a 128–138 ppm."
+  },
+  "modoMinimo": {
+    "titulo": "Modo mínimo · semana rota",
+    "nota": "Para cuando la semana se rompe: viaje, noches malas, festivos. Dos sesiones de 45 min. No se progresa, se mantiene; la onda se pausa y se retoma en la semana donde se quedó. Si una semana solo sale una sesión, es una victoria, no un fallo.",
+    "dias": [
+      {
+        "id": "A",
+        "ejercicios": [
+          {
+            "nombre": "Sentadilla (o hack squat)",
+            "prescripcion": "3 × 5 · RPE 7 · carga de la S1"
+          },
+          {
+            "nombre": "Press banca",
+            "prescripcion": "3 × 5 · RPE 7 · carga de la S1"
+          },
+          {
+            "nombre": "Remo en polea",
+            "prescripcion": "3 × 8 · RIR 2"
+          },
+          {
+            "nombre": "Elevaciones laterales",
+            "prescripcion": "3 × 15"
+          },
+          {
+            "nombre": "Curl EZ",
+            "prescripcion": "2 × 10"
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "ejercicios": [
+          {
+            "nombre": "Peso muerto (o trap bar)",
+            "prescripcion": "3 × 5 · RPE 7 · carga de la S1"
+          },
+          {
+            "nombre": "Press militar de pie",
+            "prescripcion": "3 × 5 · RPE 7"
+          },
+          {
+            "nombre": "Dominadas con goma",
+            "prescripcion": "3 × 6-8"
+          },
+          {
+            "nombre": "Prensa",
+            "prescripcion": "2 × 10-12"
+          },
+          {
+            "nombre": "Extensión de tríceps",
+            "prescripcion": "2 × 12"
+          },
+          {
+            "nombre": "Gemelo",
+            "prescripcion": "2 × 12-15"
+          }
+        ]
+      }
     ]
   }
 };

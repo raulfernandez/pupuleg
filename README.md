@@ -8,9 +8,9 @@ en cada push a `main`.
 ## Estructura
 
 ```
-index.html          shell + estilos + <div id="app"> + <noscript> con la fase 1 en tablas planas
-data/programa.js     todo el contenido del programa como datos (fases, slots, ejercicios, reglas...)
-data/app.js          lógica de render: pestañas de fase, selector de bloque A/B/C, disclosure de variantes
+index.html          shell + estilos + <div id="app"> + <noscript> con el bloque A en tablas planas
+data/programa.js     todo el contenido del programa como datos (bloque, slots con onda, ejercicios, cinta, reglas...)
+data/app.js          lógica de render: selector de bloque A/B/C, onda, cinta, modo mínimo, disclosure de variantes
 assets/img/          fotos de demostración (inicio/final) por ejercicio, dataset free-exercise-db
 docs/plan-v2.md       especificación completa del programa (fases, catálogo de variantes, reglas)
 docs/fuerza-dic26.md   bloque de fuerza (dic 2026): onda de 5 semanas, cargas, cinta y workouts Garmin
@@ -28,11 +28,11 @@ Todo el contenido vive en `data/programa.js`, sin build: guarda el archivo y rec
      apuntando a `assets/img/<id>-0.jpeg` / `-1.jpeg`. Sin fotos, dejar `imagen0`/`imagen1` en `null`
      (se muestra un placeholder con enlace a MuscleWiki).
   2. Añade su id al array `variantes` del `slot` que corresponda, en el orden A → B → C.
-- **Fases:** cada fase en `PROGRAMA.fases` tiene un `mod.rpeDeltaPrincipales` que se resta al RPE
-  de los slots `principal: true`, y overrides explícitos por slot en `slot.prescripcionPorFase`
-  cuando el cambio no es solo de RPE (p. ej. el RDL en fase Empujar).
-- **Fase 2 (Sostener):** es una plantilla aparte en `PROGRAMA.fase2FullBody`, no usa el catálogo
-  de variantes — se muestra sola cuando esa fase está activa.
+- **Bloques:** el programa es un único bloque de fuerza (`PROGRAMA.bloque`) que se repite en
+  A → B → C de 5 semanas (`PROGRAMA.bloques`). Los ★ usan siempre su primera variante y su `onda`;
+  los accesorios toman la variante del índice del bloque.
+- **Modo mínimo:** plantilla aparte en `PROGRAMA.modoMinimo` (dos full-body de 45 min) para
+  semanas rotas. No usa el catálogo de variantes.
 
 ## Imágenes que faltan
 
