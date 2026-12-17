@@ -49,7 +49,7 @@
       "workoutTargetTypeId": 1,
       "workoutTargetTypeKey": "no.target"
      },
-     "description": "Sentadilla ★ — Aproximación: barra×10 · 57,5×5 · 80×3 · 97,5×1",
+     "description": "Sentadilla ★ — Aproximación: barra×10 · 60×5 · 85×3 · 102,5×1",
      "category": "SQUAT",
      "exerciseName": "BARBELL_BACK_SQUAT"
     },
@@ -69,10 +69,10 @@
       "workoutTargetTypeId": 1,
       "workoutTargetTypeKey": "no.target"
      },
-     "description": "Sentadilla ★ · SERIE TOP 115 kg × 2 · RPE 8. Anota RIR.",
+     "description": "Sentadilla ★ · SERIE TOP 120 kg × 2 · RPE 8. Anota RIR.",
      "category": "SQUAT",
      "exerciseName": "BARBELL_BACK_SQUAT",
-     "weightValue": 115.0,
+     "weightValue": 120.0,
      "weightUnit": {
       "unitId": 8,
       "unitKey": "kilogram",
@@ -126,10 +126,10 @@
         "workoutTargetTypeId": 1,
         "workoutTargetTypeKey": "no.target"
        },
-       "description": "Sentadilla · back-off 110 kg × 3 · RPE 7-8",
+       "description": "Sentadilla · back-off 115 kg × 3 · RPE 7-8",
        "category": "SQUAT",
        "exerciseName": "BARBELL_BACK_SQUAT",
-       "weightValue": 110.0,
+       "weightValue": 115.0,
        "weightUnit": {
         "unitId": 8,
         "unitKey": "kilogram",

@@ -342,20 +342,20 @@ export const PROGRAMA = {
       "principal": false,
       "patron": "tiron-vertical",
       "variantes": [
-        "dominada-lastrada",
-        "dominada-neutra-lastrada",
-        "jalon-pecho-pronado-ancho"
+        "dominada-asistida-banda",
+        "dominada-completa",
+        "dominada-lastrada"
       ],
       "prescripcion": {
         "series": 4,
-        "repsMin": 4,
-        "repsMax": 6,
+        "repsMin": 5,
+        "repsMax": 8,
         "rpe": 8,
         "descanso": "2 min",
-        "carga": "+5 kg de lastre si tus 7 son sin banda"
+        "carga": "Goma negra (la más fina)"
       },
-      "nota": "Si no llegas a 4 limpias, usa la escalera de dominadas de más abajo.",
-      "porque": "Agarre neutro descarga el codo; el jalón es la salida si el peso corporal todavía pesa demasiado."
+      "nota": "Peldaño 4 de la escalera de dominadas. Cuando salgan 3 × 8 limpias con la negra, pasa al peldaño 5: dominadas sin goma.",
+      "porque": "La variante sube con la escalera: asistida → completa → lastrada. No se salta peldaño."
     },
     {
       "id": "pull.3",
@@ -457,26 +457,26 @@ export const PROGRAMA = {
       "onda": [
         {
           "sem": "S1",
-          "carga": "100 kg"
-        },
-        {
-          "sem": "S2",
           "carga": "105 kg"
         },
         {
-          "sem": "S3",
+          "sem": "S2",
           "carga": "110 kg"
         },
         {
+          "sem": "S3",
+          "carga": "115 kg"
+        },
+        {
           "sem": "S4",
-          "carga": "115 × 2 · 3 × 3 @ 110"
+          "carga": "120 × 2 · 3 × 3 @ 115"
         },
         {
           "sem": "S5",
-          "carga": "100 kg"
+          "carga": "105 kg"
         }
       ],
-      "referencia": "Última: 110 × 5 × 4 (27 nov). RM est. ~125 kg. Pierna solo 4 veces en dos meses: arranque prudente.",
+      "referencia": "140 × 1 (1 nov) · 110 × 5 × 4 (27 nov). RM est. ~135-140 kg. Pierna solo 4 veces en dos meses: la onda sale de ~135.",
       "porque": "La sentadilla es el ancla del tren inferior. El hack squat entra solo de rescate (sueño ≤2 o lumbar)."
     },
     {
@@ -620,23 +620,23 @@ export const PROGRAMA = {
       "onda": [
         {
           "sem": "S1",
-          "carga": "80 kg"
-        },
-        {
-          "sem": "S2",
           "carga": "85 kg"
         },
         {
-          "sem": "S3",
+          "sem": "S2",
           "carga": "90 kg"
+        },
+        {
+          "sem": "S3",
+          "carga": "95 kg"
         },
         {
           "sem": "S4",
-          "carga": "90 kg"
+          "carga": "95 kg"
         },
         {
           "sem": "S5",
-          "carga": "2 × 3 @ 80 kg"
+          "carga": "2 × 3 @ 85 kg"
         }
       ],
       "porque": "Segundo estímulo de sentadilla sin fatiga: la pausa quita el rebote y enseña la salida del hoyo."
@@ -668,14 +668,15 @@ export const PROGRAMA = {
       "superserie": "A1",
       "variantes": [
         "dominada-supina",
-        "dominada-neutra-lastrada",
+        "dominada-asistida-banda",
         "jalon-pecho-pronado-ancho"
       ],
       "prescripcion": {
         "series": 3,
         "repsMin": "RIR 2",
         "repsMax": "RIR 2",
-        "descanso": "75 s por ronda"
+        "descanso": "75 s por ronda",
+        "carga": "Goma negra si hace falta"
       },
       "porque": "Supina cuesta menos que la pronada y suma repeticiones de calidad sin pisar el martes."
     },
