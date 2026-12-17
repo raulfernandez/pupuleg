@@ -2,13 +2,7 @@
 export const PROGRAMA = {
   "meta": {
     "version": 3,
-    "actualizado": "2026-12-17",
-    "atleta": {
-      "nacimiento": "1982-11",
-      "alturaCm": 182,
-      "pesoInicioKg": 102.3,
-      "pesoObjetivoKg": 90.0
-    }
+    "actualizado": "2026-12-17"
   },
   "fases": [
     {
@@ -16,8 +10,8 @@ export const PROGRAMA = {
       "nombre": "Empujar",
       "desde": "2026-09-22",
       "hasta": "2026-10-20",
-      "objetivo": "102,3 → 99,4 kg",
-      "resumen": "Déficit 0,75 kg/sem. Volumen intacto, intensidad −1 punto.",
+      "objetivo": "22 sep → 20 oct",
+      "resumen": "Volumen intacto, intensidad −1 punto en los ★ (RPE 7). PPL de 4 días con variantes por bloque.",
       "mod": {
         "rpeDeltaPrincipales": -1,
         "volumenPct": 100,
@@ -30,8 +24,8 @@ export const PROGRAMA = {
       "nombre": "Sostener",
       "desde": "2026-10-20",
       "hasta": "2026-12-01",
-      "objetivo": "Mantener 99,4 kg",
-      "resumen": "Nace Alba. 2 full-body/semana, 45 min, sin técnicas de intensidad. Sobrevivir sin perder músculo.",
+      "objetivo": "Mantener",
+      "resumen": "Nace Alba. 2 full-body/semana, 45 min, sin técnicas de intensidad. Mantener músculo y técnica con el sueño roto.",
       "mod": {
         "rpeDeltaPrincipales": -1,
         "volumenPct": 45,
@@ -44,7 +38,7 @@ export const PROGRAMA = {
       "nombre": "Rematar · Fuerza",
       "desde": "2026-12-21",
       "hasta": "2027-06-30",
-      "objetivo": "106 → 90 kg",
+      "objetivo": "Fuerza",
       "resumen": "PPL de fuerza: onda de 5 semanas en los ★, sesiones de 60 min como máximo con descansos, cinta Z2 a 128–138 ppm. Sin técnicas de intensidad.",
       "mod": {
         "rpeDeltaPrincipales": 0,
@@ -232,7 +226,7 @@ export const PROGRAMA = {
         "carga": "32,5 kg"
       },
       "nota": "Secundario el lunes: el militar pesado va el sábado.",
-      "porque": "Sentado quita demanda de core y lumbar — relevante a las 6:30 en ayunas y en déficit."
+      "porque": "Sentado quita demanda de core y lumbar — relevante a las 6:30 en ayunas."
     },
     {
       "id": "push.3",
@@ -857,7 +851,7 @@ export const PROGRAMA = {
     },
     "press-militar-sentado-mancuernas": {
       "nombre": "Press militar sentado con mancuernas",
-      "ejecucion": "Sentado con respaldo, que quita la demanda de estabilidad de core y lumbar — útil a las 6:30 en ayunas y en déficit. Empuja las mancuernas arriba hasta casi tocarse sin bloquear de golpe el codo.",
+      "ejecucion": "Sentado con respaldo, que quita la demanda de estabilidad de core y lumbar — útil a las 6:30 en ayunas. Empuja las mancuernas arriba hasta casi tocarse sin bloquear de golpe el codo.",
       "imagen0": null,
       "imagen1": null
     },
@@ -1177,7 +1171,6 @@ export const PROGRAMA = {
     }
   ],
   "fase2FullBody": {
-    "proteinaMinimaG": 160,
     "nota": "El objetivo no es progresar: es mantener el músculo y la técnica con 5 horas de sueño roto. Si una semana solo sale una sesión, es una victoria, no un fallo.",
     "dias": [
       {
@@ -1275,13 +1268,13 @@ export const PROGRAMA = {
         "detalle": "Doble progresión en el rango corto: al cerrar el tope del rango en todas las series a RIR 1-2, subir el salto mínimo."
       },
       {
-        "titulo": "En déficit",
-        "detalle": "Superar las cargas de septiembre pesando más y bajando de peso ya es ganar fuerza relativa. No se persiguen PRs a las 6:30 en ayunas."
+        "titulo": "A las 6:30",
+        "detalle": "Superar las cargas de septiembre ya es ganar fuerza. En ayunas y a primera hora no se persiguen PRs: se acumulan semanas."
       }
     ],
     "descarga": {
       "frecuencia": "Semana 5 de cada onda.",
-      "como": "Los ★ a 3 × 3 con la carga de la semana 1; accesorios a la mitad de series, mismo peso, RPE 7. Bajar el peso en déficit es la forma más rápida de perder la adaptación."
+      "como": "Los ★ a 3 × 3 con la carga de la semana 1; accesorios a la mitad de series, mismo peso, RPE 7. La descarga corta volumen, no carga."
     },
     "autorregulacion": {
       "checkIn": "Anotar cada día, de 1 a 5: sueño · articulaciones · energía.",
@@ -1300,7 +1293,7 @@ export const PROGRAMA = {
         },
         {
           "señal": "Tres semanas sin sumar en ningún ★",
-          "accion": "Revisar antes el registro de comida que el programa."
+          "accion": "Revisar antes sueño y recuperación (FC en reposo +5 sostenida) que el programa."
         },
         {
           "señal": "Dolor lumbar irradiado, hormigueo o dolor nocturno",
@@ -1309,7 +1302,7 @@ export const PROGRAMA = {
       ]
     },
     "ordenRecorte": {
-      "principio": "Nunca se recorta proteína ni el suelo de 10.000 pasos.",
+      "principio": "Nunca se recorta el suelo de 10.000 pasos ni el calentamiento.",
       "orden": [
         "Fuerza B del sábado",
         "Una de las dos carreras (Mié o Dom)",
@@ -1500,6 +1493,66 @@ export const PROGRAMA = {
       "Cadencia objetivo 160–165 spm (estabas en 153): pasos más cortos, menos impacto por zancada a 106 kg.",
       "Desacople por debajo del 5 % dos domingos seguidos → +0,2 km/h la semana siguiente.",
       "Las rectas no son HIIT: 20 s no dan tiempo a que suba el pulso. Son técnica y economía de carrera."
+    ],
+    "zonas": [
+      {
+        "zona": "Z1 · Recuperación",
+        "ppm": "114–129",
+        "fcr": "50 %",
+        "fcmax": "60 %",
+        "uso": "Calentamiento, vuelta a la calma, paseo"
+      },
+      {
+        "zona": "Z2 · Base aeróbica",
+        "ppm": "129–144",
+        "fcr": "60 %",
+        "fcmax": "68 %",
+        "uso": "Las dos carreras, en la franja de trabajo 128–138",
+        "destacada": true
+      },
+      {
+        "zona": "Z3 · Tempo",
+        "ppm": "144–159",
+        "fcr": "70 %",
+        "fcmax": "76 %",
+        "uso": "Resta recuperación al hierro: fuera del plan"
+      },
+      {
+        "zona": "Z4 · Umbral",
+        "ppm": "159–174",
+        "fcr": "80 %",
+        "fcmax": "84 %",
+        "uso": "Fuera del plan"
+      },
+      {
+        "zona": "Z5 · VO₂máx",
+        "ppm": "174–189",
+        "fcr": "90 %",
+        "fcmax": "92 %",
+        "uso": "Fuera del plan"
+      }
+    ],
+    "garmin": [
+      [
+        "Frecuencia cardiaca máxima",
+        "189"
+      ],
+      [
+        "Frecuencia cardiaca en reposo",
+        "39 (media de 7 días, la actualiza Garmin)"
+      ],
+      [
+        "Basado en",
+        "% FC reserva"
+      ],
+      [
+        "Zonas 1 a 5 (límite inferior)",
+        "50 · 60 · 70 · 80 · 90"
+      ],
+      [
+        "Objetivo en los entrenos de cinta",
+        "Rango personalizado 128–138 (avisa en 138, no en 144)"
+      ]
     ]
   }
 };
