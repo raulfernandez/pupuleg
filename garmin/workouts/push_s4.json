@@ -49,7 +49,7 @@
       "workoutTargetTypeId": 1,
       "workoutTargetTypeKey": "no.target"
      },
-     "description": "Press banca ★ — Aproximación: barra×10 · 40×5 · 57,5×3 · 70×1",
+     "description": "Press banca ★ — Aproximación: barra×10 · 42,5×5 · 60×3 · 72,5×1",
      "category": "BENCH_PRESS",
      "exerciseName": "BARBELL_BENCH_PRESS"
     },
@@ -69,10 +69,10 @@
       "workoutTargetTypeId": 1,
       "workoutTargetTypeKey": "no.target"
      },
-     "description": "Press banca ★ · SERIE TOP 82,5 kg × 2 · RPE 8. Anota RIR.",
+     "description": "Press banca ★ · SERIE TOP 85 kg × 2 · RPE 8. Anota RIR.",
      "category": "BENCH_PRESS",
      "exerciseName": "BARBELL_BENCH_PRESS",
-     "weightValue": 82.5,
+     "weightValue": 85.0,
      "weightUnit": {
       "unitId": 8,
       "unitKey": "kilogram",
@@ -126,10 +126,10 @@
         "workoutTargetTypeId": 1,
         "workoutTargetTypeKey": "no.target"
        },
-       "description": "Press banca · back-off 77,5 kg × 3 · RPE 7-8",
+       "description": "Press banca · back-off 82,5 kg × 3 · RPE 7-8",
        "category": "BENCH_PRESS",
        "exerciseName": "BARBELL_BENCH_PRESS",
-       "weightValue": 77.5,
+       "weightValue": 82.5,
        "weightUnit": {
         "unitId": 8,
         "unitKey": "kilogram",
@@ -205,10 +205,10 @@
         "workoutTargetTypeId": 1,
         "workoutTargetTypeKey": "no.target"
        },
-       "description": "Press militar de pie · 32,5 kg — 3×5 · RPE 7 (secundario)",
+       "description": "Press militar de pie · 40 kg — 3×5 · RPE 7 (secundario)",
        "category": "SHOULDER_PRESS",
        "exerciseName": "OVERHEAD_BARBELL_PRESS",
-       "weightValue": 32.5,
+       "weightValue": 40.0,
        "weightUnit": {
         "unitId": 8,
         "unitKey": "kilogram",
@@ -264,9 +264,15 @@
         "workoutTargetTypeId": 1,
         "workoutTargetTypeKey": "no.target"
        },
-       "description": "SS A1 · Fondos en paralelas — 6-8 · RIR 1-2. Misma asistencia/lastre que la última vez.",
+       "description": "SS A1 · Fondos en paralelas +5 kg de lastre — 6-8 · RIR 1-2",
        "category": "TRICEPS_EXTENSION",
-       "exerciseName": "BODY_WEIGHT_DIP"
+       "exerciseName": "BODY_WEIGHT_DIP",
+       "weightValue": 5.0,
+       "weightUnit": {
+        "unitId": 8,
+        "unitKey": "kilogram",
+        "factor": 1000.0
+       }
       },
       {
        "type": "ExecutableStepDTO",
@@ -343,10 +349,10 @@
         "workoutTargetTypeId": 1,
         "workoutTargetTypeKey": "no.target"
        },
-       "description": "Extensión tríceps sobre la cabeza · 20 kg — 8-10 · RIR 1",
+       "description": "Extensión tríceps sobre la cabeza · 27,5 kg — 8-10 · RIR 1",
        "category": "TRICEPS_EXTENSION",
        "exerciseName": "OVERHEAD_DUMBBELL_TRICEPS_EXTENSION",
-       "weightValue": 20.0,
+       "weightValue": 27.5,
        "weightUnit": {
         "unitId": 8,
         "unitKey": "kilogram",

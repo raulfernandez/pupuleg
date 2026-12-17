@@ -54,12 +54,12 @@ CAL = "6-8 min: 3-4 min bici o remo suave + McGill big 3 (curl-up, plancha later
 # Onda: semana -> (series, reps, rpe, top single?)
 ONDA = {1: (4, 5, "7", None), 2: (4, 4, "7,5", None), 3: (5, 3, "8", None), 4: (3, 3, "8", 2), 5: (3, 3, "6", None)}
 MAIN = {  # S1..S5 cargas de trabajo; S4: (top, backoff)
-    "banca": [70, 75, 77.5, (82.5, 77.5), 70],
-    "sentadilla": [90, 97.5, 102.5, (110, 102.5), 90],
-    "militar": [35, 37.5, 40, (42.5, 40), 35],
+    "banca": [75, 77.5, 82.5, (85, 82.5), 75],
+    "sentadilla": [100, 105, 110, (115, 110), 100],
+    "militar": [42.5, 45, 47.5, (50, 47.5), 42.5],
 }
-TRAP = {1: (3, 5, 90, "6"), 2: (3, 5, 100, "6-7"), 3: (3, 3, 110, "7"), 4: (3, 3, 115, "7"), 5: (3, 3, 90, "6")}
-PAUSA = {1: (3, 75), 2: (3, 80), 3: (3, 85), 4: (3, 85), 5: (2, 75)}
+TRAP = {1: (3, 5, 110, "6-7"), 2: (3, 5, 115, "7"), 3: (3, 3, 122.5, "7"), 4: (3, 3, 127.5, "7"), 5: (3, 3, 110, "6")}
+PAUSA = {1: (3, 80), 2: (3, 85), 3: (3, 90), 4: (3, 90), 5: (2, 80)}
 
 def main_lift(b, wk, key, nombre, cat, ex):
     series, reps, rpe, top = ONDA[wk]
@@ -86,30 +86,30 @@ def push(wk):
     s += main_lift(b, wk, "banca", "Press banca", "BENCH_PRESS", "BARBELL_BENCH_PRESS")
     n = 2 if wk == 5 else 3
     s.append(step(b, "warmup", "lap.button", None, "Press militar de pie — Aproximación: barra×8 · 25×3", "SHOULDER_PRESS", "OVERHEAD_BARBELL_PRESS"))
-    s.append(repeat(b, n, lambda: [step(b, "interval", "reps", 5.0, "Press militar de pie · 32,5 kg — 3×5 · RPE 7 (secundario)", "SHOULDER_PRESS", "OVERHEAD_BARBELL_PRESS", 32.5), rest(b, 150)]))
+    s.append(repeat(b, n, lambda: [step(b, "interval", "reps", 5.0, "Press militar de pie · 40 kg — 3×5 · RPE 7 (secundario)", "SHOULDER_PRESS", "OVERHEAD_BARBELL_PRESS", 40), rest(b, 150)]))
     s.append(repeat(b, n, lambda: [
-        step(b, "interval", "reps", 7.0, "SS A1 · Fondos en paralelas — 6-8 · RIR 1-2. Misma asistencia/lastre que la última vez.", "TRICEPS_EXTENSION", "BODY_WEIGHT_DIP"),
+        step(b, "interval", "reps", 7.0, "SS A1 · Fondos en paralelas +5 kg de lastre — 6-8 · RIR 1-2", "TRICEPS_EXTENSION", "BODY_WEIGHT_DIP", 5),
         step(b, "interval", "reps", 13.0, "SS A2 · Elevaciones laterales · 5 kg — 12-15 · RIR 1. 15 limpias → 6 kg.", "LATERAL_RAISE", "DUMBBELL_LATERAL_RAISE", 5),
         rest(b, 90, "Descanso de la ronda (LAP para saltar)")]))
-    s.append(repeat(b, 1 if wk == 5 else 2, lambda: [step(b, "interval", "reps", 9.0, "Extensión tríceps sobre la cabeza · 20 kg — 8-10 · RIR 1", "TRICEPS_EXTENSION", "OVERHEAD_DUMBBELL_TRICEPS_EXTENSION", 20), rest(b, 75)]))
+    s.append(repeat(b, 1 if wk == 5 else 2, lambda: [step(b, "interval", "reps", 9.0, "Extensión tríceps sobre la cabeza · 27,5 kg — 8-10 · RIR 1", "TRICEPS_EXTENSION", "OVERHEAD_DUMBBELL_TRICEPS_EXTENSION", 27.5), rest(b, 75)]))
     return s
 
 def pull(wk):
     b = B(); s = [step(b, "warmup", "lap.button", None, CAL)]
     series, reps, kg, rpe = TRAP[wk]
-    s.append(step(b, "warmup", "lap.button", None, f"Peso muerto trap bar ASAS ALTAS ★ — Aproximación: {approach(kg, trap=True)}", "DEADLIFT", "TRAP_BAR_DEADLIFT"))
-    extra = " SOLO si no hay ningún dolor lumbar; si no, repite 110." if wk == 4 else ""
+    s.append(step(b, "warmup", "lap.button", None, f"Peso muerto trap bar (asas bajas) ★ — Aproximación: {approach(kg, trap=True)}", "DEADLIFT", "TRAP_BAR_DEADLIFT"))
+    extra = " SOLO si no hay ningún dolor lumbar; si no, repite 122,5." if wk == 4 else ""
     tag = "DESCARGA · " if wk == 5 else ""
-    s.append(repeat(b, series, lambda: [step(b, "interval", "reps", float(reps), f"{tag}Trap bar asas altas ★ · {fmt(kg)} kg — {series}×{reps} · RPE {rpe}. Espalda neutra; si se redondea, fin de serie.{extra}", "DEADLIFT", "TRAP_BAR_DEADLIFT", kg), rest(b, 180)]))
+    s.append(repeat(b, series, lambda: [step(b, "interval", "reps", float(reps), f"{tag}Trap bar asas bajas ★ · {fmt(kg)} kg — {series}×{reps} · RPE {rpe}. Espalda neutra; si se redondea, fin de serie.{extra}", "DEADLIFT", "TRAP_BAR_DEADLIFT", kg), rest(b, 180)]))
     n = 2 if wk == 5 else 4
-    s.append(repeat(b, n, lambda: [step(b, "interval", "reps", 5.0, "Dominadas — 4-6 · RPE 8. Asistidas si hace falta; quita asistencia al hacer 6.", "PULL_UP", "BANDED_PULL_UPS"), rest(b, 120)]))
+    s.append(repeat(b, n, lambda: [step(b, "interval", "reps", 5.0, "Dominadas +5 kg de lastre (si tus 7 eran sin banda) — 4-6 · RPE 8", "PULL_UP", "WEIGHTED_PULL_UP", 5), rest(b, 120)]))
     s.append(repeat(b, n, lambda: [
-        step(b, "interval", "reps", 6.0, "SS A1 · Remo en polea sentado · 70 kg — 6 · RIR 1-2", "ROW", "SEATED_CABLE_ROW", 70),
-        step(b, "interval", "reps", 15.0, "SS A2 · Face pull — 15 · codos altos (4.ª ronda: solo remo)", "ROW", "FACE_PULL"),
+        step(b, "interval", "reps", 6.0, "SS A1 · Remo en polea sentado · 85 kg — 6 · RIR 1-2", "ROW", "SEATED_CABLE_ROW", 85),
+        step(b, "interval", "reps", 15.0, "SS A2 · Face pull · 25 kg — 15 · codos altos (4.ª ronda: solo remo)", "ROW", "FACE_PULL", 25),
         rest(b, 75, "Descanso de la ronda (LAP para saltar)")]))
     n3 = 2 if wk == 5 else 3
     s.append(repeat(b, n3, lambda: [
-        step(b, "interval", "reps", 7.0, "SS B1 · Curl barra EZ · 20 kg + barra — 6-8 · RIR 1", "CURL", "BARBELL_BICEPS_CURL", 20),
+        step(b, "interval", "reps", 7.0, "SS B1 · Curl barra EZ · 30 kg — 6-8 · RIR 1", "CURL", "BARBELL_BICEPS_CURL", 30),
         step(b, "interval", "lap.button", None, "SS B2 · Paseo del granjero 30 m · 2×32 kg. LAP al terminar.", "CARRY", "FARMERS_WALK", 64),
         rest(b, 60, "Descanso de la ronda (LAP para saltar)")]))
     return s
@@ -118,7 +118,7 @@ def legs(wk):
     b = B(); s = [step(b, "warmup", "lap.button", None, CAL)]
     s += main_lift(b, wk, "sentadilla", "Sentadilla", "SQUAT", "BARBELL_BACK_SQUAT")
     n = 2 if wk == 5 else 3
-    s.append(repeat(b, n, lambda: [step(b, "interval", "reps", 7.0, "Hack squat · 200 kg — 6-8 · RPE 8", "SQUAT", "BARBELL_HACK_SQUAT", 200), rest(b, 120)]))
+    s.append(repeat(b, n, lambda: [step(b, "interval", "reps", 7.0, "Hack squat · 210 kg — 6-8 · RPE 8", "SQUAT", "BARBELL_HACK_SQUAT", 210), rest(b, 120)]))
     s.append(repeat(b, n, lambda: [step(b, "interval", "reps", 12.0, "Sentadilla búlgara · 2×16 kg — 6 por pierna (12 en total) · RIR 2", "LUNGE", "DUMBBELL_BULGARIAN_SPLIT_SQUAT", 16), rest(b, 90)]))
     s.append(repeat(b, n, lambda: [
         step(b, "interval", "reps", 8.0, "SS A1 · Curl femoral sentado · 60 kg — 8 · RIR 1", "LEG_CURL", "LEG_CURL", 60),
@@ -133,7 +133,7 @@ def fuerzab(wk):
     s.append(step(b, "warmup", "lap.button", None, f"Sentadilla con pausa — Aproximación: barra×8 · {fmt(r25(kg*.6))}×3", "SQUAT", "BARBELL_BACK_SQUAT"))
     s.append(repeat(b, ns, lambda: [step(b, "interval", "reps", 3.0, f"Sentadilla con PAUSA 2 s abajo · {fmt(kg)} kg — 3 · RPE 7. Sin rebote.", "SQUAT", "BARBELL_BACK_SQUAT", kg), rest(b, 120)]))
     n = 2 if wk == 5 else 3
-    s.append(repeat(b, n, lambda: [step(b, "interval", "reps", 5.0, "Press banca agarre cerrado · 60 kg — 5 · RPE 7", "BENCH_PRESS", "CLOSE_GRIP_BARBELL_BENCH_PRESS", 60), rest(b, 120)]))
+    s.append(repeat(b, n, lambda: [step(b, "interval", "reps", 5.0, "Press banca agarre cerrado · 65 kg — 5 · RPE 7", "BENCH_PRESS", "CLOSE_GRIP_BARBELL_BENCH_PRESS", 65), rest(b, 120)]))
     s.append(repeat(b, n, lambda: [
         step(b, "interval", "lap.button", None, "SS A1 · Dominada supina — reps a RIR 2. Anota cuántas. LAP al terminar.", "PULL_UP", "CHIN_UP"),
         step(b, "interval", "reps", 20.0, "SS A2 · Press Pallof — 10 por lado, pausa 2 s al frente", "CORE", None),
@@ -143,7 +143,7 @@ def fuerzab(wk):
 def cinta_mie():
     b = B(); s = []
     s.append(step(b, "warmup", "time", 480.0, "Andando a 6 km/h → trote a 7,5 km/h. Inclinación 1 %, ventilador."))
-    s.append(step(b, "interval", "time", 1800.0, "Z2 128–138 ppm. Arranca a 8,3–8,8 km/h. Si tocas 138: −0,2 km/h. Cadencia 160-165.", hr=(128, 138)))
+    s.append(step(b, "interval", "time", 1800.0, "Z2 128–138 ppm. Arranca a 8,6–9,0 km/h. Si tocas 138: −0,2 km/h. Cadencia 160-165.", hr=(128, 138)))
     s.append(repeat(b, 5, lambda: [
         step(b, "interval", "time", 20.0, "Recta a 11–12 km/h · cadencia 165+. Suelto, no sprint."),
         step(b, "recovery", "time", 100.0, "Andando")]))
@@ -153,7 +153,7 @@ def cinta_mie():
 def cinta_dom():
     b = B(); s = []
     s.append(step(b, "warmup", "time", 600.0, "Calentamiento progresivo hasta 8 km/h. Inclinación 1 %."))
-    s.append(step(b, "interval", "time", 3300.0, "Z2 128–138 ppm a 8,3–8,8 km/h. Manda el pulso: si tocas 138, −0,2 km/h.", hr=(128, 138)))
+    s.append(step(b, "interval", "time", 3300.0, "Z2 128–138 ppm a 8,6–8,8 km/h. Manda el pulso: si tocas 138, −0,2 km/h.", hr=(128, 138)))
     s.append(step(b, "cooldown", "time", 300.0, "Andando."))
     return s
 
