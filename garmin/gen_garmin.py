@@ -88,7 +88,7 @@ def push(wk):
     s.append(step(b, "warmup", "lap.button", None, "Press militar de pie — Aproximación: barra×8 · 25×3", "SHOULDER_PRESS", "OVERHEAD_BARBELL_PRESS"))
     s.append(repeat(b, n, lambda: [step(b, "interval", "reps", 5.0, "Press militar de pie · 40 kg — 3×5 · RPE 7 (secundario)", "SHOULDER_PRESS", "OVERHEAD_BARBELL_PRESS", 40), rest(b, 150)]))
     s.append(repeat(b, n, lambda: [
-        step(b, "interval", "reps", 7.0, "SS A1 · Fondos en paralelas +5 kg de lastre — 6-8 · RIR 1-2", "TRICEPS_EXTENSION", "BODY_WEIGHT_DIP", 5),
+        step(b, "interval", "reps", 8.0, "SS A1 · Fondos con goma negra (la más fina) — 6-10 · RIR 1-2. 3×10 limpias → sin goma.", "TRICEPS_EXTENSION", "BODY_WEIGHT_DIP"),
         step(b, "interval", "reps", 13.0, "SS A2 · Elevaciones laterales · 5 kg — 12-15 · RIR 1. 15 limpias → 6 kg.", "LATERAL_RAISE", "DUMBBELL_LATERAL_RAISE", 5),
         rest(b, 90, "Descanso de la ronda (LAP para saltar)")]))
     s.append(repeat(b, 1 if wk == 5 else 2, lambda: [step(b, "interval", "reps", 9.0, "Extensión tríceps sobre la cabeza · 27,5 kg — 8-10 · RIR 1", "TRICEPS_EXTENSION", "OVERHEAD_DUMBBELL_TRICEPS_EXTENSION", 27.5), rest(b, 75)]))
